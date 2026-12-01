@@ -116,11 +116,11 @@ Everything the proposal promises, so the finished app covers all of it.
 - [x] Island/location eligibility rule: exclude grants restricted to other islands
 - [x] Org-type eligibility rule: exclude 501(c)(3)-only grants for fiscally sponsored groups, with the reason shown
 - [x] Deadline rule: open / closed / unknown (`deadline_status`, PR #2)
-- [ ] Closed grants are not shown as matches and are listed under "Closed" instead
-- [x] Rank eligible grants by fit to focus areas and needs (`match_score`, PR #5; wiring still to do)
-- [ ] Each match shows the amount, the deadline, a one-line reason it fits, and the exact eligibility sentence that reason is based on
-- [ ] Excluded grants show why they were excluded
-- [ ] `/api/grants` returns real matches instead of the placeholder
+- [x] Closed grants are not shown as matches and are listed under "Closed" instead
+- [x] Rank eligible grants by fit to focus areas and needs (`match_score`, PR #5)
+- [x] Each match shows the amount, the deadline, a one-line reason it fits, and the exact eligibility sentence that reason is based on
+- [x] Excluded grants show why they were excluded
+- [x] `POST /api/matches` returns real matches from Neon (replaced the `/api/grants` placeholder)
 
 ### Core feature 3: Save and track
 - [ ] User can save a grant to their tracker
@@ -130,19 +130,19 @@ Everything the proposal promises, so the finished app covers all of it.
 
 ### Sample input set (proposal table)
 Each case should have a test or a recorded check.
-- [ ] 1. O'ahu 501(c)(3), youth coding + culture: youth education and STEM grants ranked first; other-island grants excluded
+- [x] 1. O'ahu 501(c)(3), youth coding + culture: youth education and STEM grants ranked first; other-island grants excluded
 - [ ] 2. Hawai'i Island food bank: food security grants matched; youth-only grants ranked low
-- [ ] 3. Maui fiscally sponsored group: 501(c)(3)-only grants excluded with the reason shown
+- [x] 3. Maui fiscally sponsored group: 501(c)(3)-only grants excluded with the reason shown
 - [ ] 4. Kaua'i watershed nonprofit: environmental and conservation grants matched
 - [ ] 5. Hawaiian language immersion support group: culture, language, and education grants matched
-- [ ] 6. No island or location: app asks for location before matching (rule done; flow not yet)
-- [ ] 7. Only good match is past deadline: grant shown under "Closed", not as a match (rule done; flow not yet)
-- [ ] 8. "we help kupuna": app asks follow-up questions before matching
+- [x] 6. No island or location: app asks for location before matching
+- [x] 7. Only good match is past deadline: grant shown under "Closed", not as a match
+- [x] 8. "we help kupuna": app asks follow-up questions before matching
 
 ### Acceptance criteria
 - [ ] AC1: For the O'ahu 501(c)(3) youth education profile, org type, island, focus area, and budget are extracted correctly (passes with a fake model and in one live run; the evals will check it for real)
-- [ ] AC2: For that profile, relevant grants come first and ineligible ones are filtered out with a reason
-- [ ] AC3: With no island or location, the app asks for location before matching
+- [x] AC2: For that profile, relevant grants come first and ineligible ones are filtered out with a reason
+- [x] AC3: With no island or location, the app asks for location before matching
 
 ### End-to-end workflow
 - [ ] A user can go from profile form → confirm fields → review matches → save to tracker → update status, all in the running app
@@ -171,7 +171,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [ ] Browser interface backed by FastAPI for the proposal's user and task
 - [ ] Looks up relevant records from the database (grant listings)
 - [x] Uses the LLM to extract profile fields, with structured output
-- [ ] Shows the source behind each factual claim: eligibility sentence + source link for every match and exclusion, and the profile text behind each extracted field
+- [x] Shows the source behind each factual claim: eligibility sentence + source link for every match and exclusion, and the profile text behind each extracted field
 - [ ] Saves at least two linked kinds of records (organization → saved grants) so the user can reopen their work after a restart
 - [ ] User can return to their saved result (e.g. a tracker page with its own URL)
 

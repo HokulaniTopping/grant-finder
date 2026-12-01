@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from datetime import date, datetime
 from typing import Literal
+from zoneinfo import ZoneInfo
 
 
 def requires_location(profile: dict[str, object]) -> bool:
@@ -15,6 +16,11 @@ def requires_location(profile: dict[str, object]) -> bool:
     island = profile.get("island")
     location = profile.get("location")
     return not bool(island or location)
+
+
+def hawaii_today() -> date:
+    """Today's date in Hawaii, which decides whether a deadline has passed."""
+    return datetime.now(ZoneInfo("Pacific/Honolulu")).date()
 
 
 DeadlineStatus = Literal["open", "closed", "unknown"]
@@ -69,6 +75,22 @@ _ISLAND_ALIASES = {
 }
 _STATEWIDE = "statewide"
 
+# How each island key is written when shown to the user.
+_ISLAND_NAMES = {
+    "oahu": "Oʻahu",
+    "maui": "Maui",
+    "hawaii": "Hawaiʻi Island",
+    "kauai": "Kauaʻi",
+    "molokai": "Molokaʻi",
+    "lanai": "Lānaʻi",
+    "niihau": "Niʻihau",
+    "kahoolawe": "Kahoʻolawe",
+}
+
+
+def _island_name(name: str) -> str:
+    return _ISLAND_NAMES.get(normalize_island(name) or "", name)
+
 
 def normalize_island(name: str) -> str | None:
     """Return a single key for an island name, or None if it is not a Hawaii island.
@@ -102,8 +124,8 @@ def island_eligibility(profile: dict[str, object], grant: dict[str, object]) -> 
     if not isinstance(org_island, str) or normalize_island(org_island) is None:
         return Eligibility("unknown", "Your island is not known yet.")
     if normalize_island(org_island) in allowed:
-        return Eligibility("eligible", f"Open to organizations on {org_island}.")
-    served = ", ".join(str(name) for name in islands)
+        return Eligibility("eligible", f"Open to organizations on {_island_name(org_island)}.")
+    served = ", ".join(_island_name(str(name)) for name in islands)
     return Eligibility("ineligible", f"Only open to organizations on {served}.")
 
 
@@ -195,3 +217,116 @@ def quote_in_text(quote: str, text: str) -> bool:
     """
     needle = _plain_text(quote)
     return bool(needle) and needle in _plain_text(text)
+
+
+@dataclass(frozen=True)
+class GrantResult:
+    """One grant as shown to the user, with the source its reason is based on."""
+
+    slug: str
+    name: str
+    funder: str
+    amount: str
+    deadline: str | None
+    deadline_note: str | None
+    source_url: str
+    eligibility_sentence: str
+    score: int
+    reason: str
+    to_check: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class MatchResults:
+    """Grants sorted into matches, exclusions, and closed, or the questions to ask first."""
+
+    follow_up_questions: list[str]
+    matches: list[GrantResult]
+    excluded: list[GrantResult]
+    closed: list[GrantResult]
+
+
+def _shared(
+    profile: dict[str, object], grant: dict[str, object], mine: str, theirs: str
+) -> list[str]:
+    wanted = _lowered(profile.get(mine))
+    raw = grant.get(theirs)
+    return [str(v) for v in raw if str(v).lower() in wanted] if isinstance(raw, list) else []
+
+
+def _fit_reason(profile: dict[str, object], grant: dict[str, object]) -> str:
+    focus = _shared(profile, grant, "focus", "focus_areas")
+    needs = _shared(profile, grant, "needs", "uses")
+    if focus and needs:
+        return f"Funds {', '.join(focus)}; pays for {', '.join(needs)}."
+    if focus:
+        return f"Funds {', '.join(focus)}."
+    if needs:
+        return f"Pays for {', '.join(needs)}."
+    return "You look eligible, but it shares none of your focus areas or needs."
+
+
+def _deadline_text(grant: dict[str, object]) -> str | None:
+    raw = grant.get("deadline")
+    if isinstance(raw, date):
+        return raw.isoformat()
+    return str(raw) if raw else None
+
+
+def _result(
+    grant: dict[str, object], score: int, reason: str, to_check: list[str]
+) -> GrantResult:
+    note = grant.get("deadline_note")
+    return GrantResult(
+        slug=str(grant["id"]),
+        name=str(grant["name"]),
+        funder=str(grant["funder"]),
+        amount=str(grant["amount"]),
+        deadline=_deadline_text(grant),
+        deadline_note=str(note) if note else None,
+        source_url=str(grant["source_url"]),
+        eligibility_sentence=str(grant["eligibility_sentence"]),
+        score=score,
+        reason=reason,
+        to_check=tuple(to_check),
+    )
+
+
+def _rank_key(result: GrantResult) -> tuple[int, int, str, str]:
+    # Highest score first, then the soonest deadline, with unknown deadlines last.
+    return (-result.score, result.deadline is None, result.deadline or "", result.name)
+
+
+def rank_grants(
+    profile: dict[str, object], grants: list[dict[str, object]], today: date
+) -> MatchResults:
+    """Sort grants into ranked matches, exclusions with a reason, and closed grants.
+
+    Nothing is matched while a required field is missing; the questions come back
+    instead. A grant that fails the island or org type rule is excluded with that
+    rule's reason. An eligible grant whose deadline has passed is closed. Both of
+    those lists are sorted by name. Every
+    other grant is a match, ranked by match_score. Rules that could not decide, and
+    unlisted deadlines, are listed under to_check rather than hidden.
+    """
+    questions = follow_up_questions(profile)
+    if questions:
+        return MatchResults(questions, [], [], [])
+    matches, excluded, closed = [], [], []
+    for grant in grants:
+        checks = [island_eligibility(profile, grant), org_type_eligibility(profile, grant)]
+        failed = [c.reason for c in checks if c.status == "ineligible"]
+        to_check = [c.reason for c in checks if c.status == "unknown"]
+        status = deadline_status(grant, today)
+        if failed:
+            excluded.append(_result(grant, 0, " ".join(failed), to_check))
+        elif status == "closed":
+            closed.append(_result(grant, 0, "The deadline has passed.", to_check))
+        else:
+            if status == "unknown":
+                note = str(grant.get("deadline_note") or "check the source").rstrip(".")
+                to_check.append(f"Deadline not listed: {note}.")
+            score = match_score(profile, grant)
+            matches.append(_result(grant, score, _fit_reason(profile, grant), to_check))
+    by_name = sorted(excluded, key=lambda r: r.name), sorted(closed, key=lambda r: r.name)
+    return MatchResults([], sorted(matches, key=_rank_key), *by_name)

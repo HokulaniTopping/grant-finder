@@ -7,7 +7,9 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, StringConstraints
 from pydantic_ai.models import Model
 
-from app.agent import ExtractedProfile, extract_profile, gateway_model
+from app.agent import ExtractedProfile, ProfileFields, extract_profile, gateway_model
+from app.db import load_matching_grants
+from app.rules import MatchResults, hawaii_today, rank_grants
 
 # Local runs read .env; on Cloud Run the values come from Secret Manager instead.
 load_dotenv()
@@ -51,13 +53,9 @@ async def profile(
     return await extract_profile(request.description, model)
 
 
-@app.get("/api/grants")
-def grant_matches() -> dict[str, object]:
-    return {
-        "org_type": "501(c)(3)",
-        "island": "O'ahu",
-        "focus": ["youth education", "STEM", "Hawaiian culture"],
-        "budget": 350000,
-        "needs": ["equipment", "summer programming"],
-        "matches": [],
-    }
+@app.post("/api/matches")
+def matches(
+    fields: ProfileFields,
+    grants: Annotated[list[dict[str, object]], Depends(load_matching_grants)],
+) -> MatchResults:
+    return rank_grants(fields.model_dump(), grants, hawaii_today())
