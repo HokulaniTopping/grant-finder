@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grant Finder</title>
+  <style>
+    :root {
+      --bg: #fbfaf7; --card: #ffffff; --ink: #1f2a2e; --muted: #5d6b70;
+      --line: #dfe3e1; --accent: #1f6f6a; --accent-ink: #ffffff;
+      --warn-bg: #fff6e0; --warn-ink: #7a5300; --error-bg: #fdecea; --error-ink: #9b1c1c;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink);
+           font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+    h1 { margin: 0 0 4px; font-size: 28px; }
+    h2 { font-size: 20px; margin: 0 0 12px; }
+    h3 { font-size: 17px; margin: 0 0 4px; }
+    p.lead { margin: 0 0 24px; color: var(--muted); }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+              padding: 20px; margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin: 12px 0 4px; }
+    textarea, input, select { width: 100%; font: inherit; padding: 8px 10px;
+              border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
+    button { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 6px; cursor: pointer;
+             border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); }
+    button.secondary { background: #fff; color: var(--accent); }
+    button:disabled { opacity: .6; cursor: wait; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+    .checks { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .checks label { display: flex; gap: 6px; align-items: center; font-weight: 400; margin: 0; }
+    .checks input { width: auto; }
+    .quote { font-size: 14px; color: var(--muted); margin-top: 2px; }
+    .note { background: var(--warn-bg); color: var(--warn-ink); padding: 10px 12px;
+            border-radius: 6px; margin: 12px 0; }
+    .error { background: var(--error-bg); color: var(--error-ink); padding: 10px 12px;
+             border-radius: 6px; margin: 12px 0; }
+    .grant { border-top: 1px solid var(--line); padding: 14px 0; }
+    .grant:first-of-type { border-top: 0; }
+    .meta { color: var(--muted); font-size: 14px; }
+    blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid var(--accent);
+                 background: #f3f6f5; font-size: 15px; }
+    .link-box { display: flex; gap: 8px; }
+    .link-box input { flex: 1; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 14px; color: var(--muted); border-top: 0; }
+    .hidden { display: none; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Grant Finder</h1>
+  <p class="lead">Find Hawaiʻi grants your nonprofit can apply for, see why each one fits, and track your applications.</p>
+
+  <section id="describe">
+    <h2>1. Describe your organization</h2>
+    <label for="org-profile">In your own words: what you do, where, your budget, and what you need money for.</label>
+    <textarea id="org-profile" rows="6" placeholder="We're a 501(c)(3) on O'ahu with 4 staff. We run after-school coding programs for middle schoolers..."></textarea>
+    <p><button id="read-btn" type="button">Read my description</button></p>
+    <div id="describe-msg"></div>
+  </section>
+
+  <section id="confirm" class="hidden">
+    <h2>2. Check these details</h2>
+    <p class="meta">We only filled in what your description says. Fix anything that is wrong or missing.</p>
+    <div id="questions"></div>
+    <div class="row">
+      <div><label for="f-name">Organization name</label><input id="f-name"><div class="quote" id="q-name"></div></div>
+      <div><label for="f-org_type">Organization type</label><input id="f-org_type" placeholder="501(c)(3), fiscally sponsored..."><div class="quote" id="q-org_type"></div></div>
+      <div><label for="f-island">Island</label>
+        <select id="f-island">
+          <option value="">Not given</option>
+          <option value="oahu">Oʻahu</option><option value="maui">Maui</option>
+          <option value="hawaii">Hawaiʻi Island</option><option value="kauai">Kauaʻi</option>
+          <option value="molokai">Molokaʻi</option><option value="lanai">Lānaʻi</option>
+          <option value="niihau">Niʻihau</option><option value="kahoolawe">Kahoʻolawe</option>
+        </select><div class="quote" id="q-island"></div></div>
+      <div><label for="f-location">Town</label><input id="f-location"><div class="quote" id="q-location"></div></div>
+      <div><label for="f-population">Who you serve</label><input id="f-population"><div class="quote" id="q-population"></div></div>
+      <div><label for="f-budget">Annual budget ($)</label><input id="f-budget" type="number" min="0" step="1000"><div class="quote" id="q-budget"></div></div>
+    </div>
+    <label>Focus areas</label><div class="checks" id="f-focus"></div><div class="quote" id="q-focus"></div>
+    <label>Money needed for</label><div class="checks" id="f-needs"></div><div class="quote" id="q-needs"></div>
+    <p><button id="match-btn" type="button">Find grants</button></p>
+    <div id="confirm-msg"></div>
+  </section>
+
+  <section id="results" class="hidden">
+    <h2>3. Grants for you</h2>
+    <div id="matches"></div>
+    <div id="excluded"></div>
+    <div id="closed"></div>
+  </section>
+
+  <section id="tracker" class="hidden">
+    <h2>Your tracker</h2>
+    <p class="meta">Bookmark this private link to come back to your tracker. Anyone with the link can see and edit it.</p>
+    <div class="link-box"><input id="private-link" readonly><button class="secondary" id="copy-btn" type="button">Copy</button></div>
+    <div id="tracker-msg"></div>
+    <div id="tracker-list"></div>
+  </section>
+</main>
+
+<script>
+const FOCUS = ["youth education", "STEM", "Hawaiian culture", "Hawaiian language", "food security",
+  "environment", "conservation", "health", "community development", "disaster recovery"];
+const NEEDS = ["programs", "equipment", "capital", "operating", "events"];
+const STATUSES = ["interested", "drafting", "submitted", "awarded", "declined"];
+const TEXT_FIELDS = ["name", "org_type", "island", "location", "population", "budget"];
+
+let token = (location.pathname.match(/^\/t\/([\w-]+)$/) || [])[1] || null;
+const $ = (id) => document.getElementById(id);
+
+// Builds elements with textContent only, so no grant or user text is ever read as HTML.
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key.includes("-")) node.setAttribute(key, value); else node[key] = value;
+  }
+  for (const child of children.flat()) {
+    if (child == null || child === false) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+
+function show(id, ...nodes) { $(id).replaceChildren(...nodes); }
+
+function errorText(body, status) {
+  if (body && Array.isArray(body.detail)) return body.detail.map((d) => d.msg).join(" ");
+  if (body && body.detail) return body.detail;
+  return `Something went wrong (error ${status}). Please try again.`;
+}
+
+async function api(method, url, data) {
+  const response = await fetch(url, {
+    method, headers: { "Content-Type": "application/json" },
+    body: data === undefined ? undefined : JSON.stringify(data),
+  });
+  const body = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(errorText(body, response.status));
+  return body;
+}
+
+async function busy(button, work) {
+  button.disabled = true;
+  try { await work(); } finally { button.disabled = false; }
+}
+
+function buildChecks(id, values) {
+  show(id, ...values.map((v) => el("label", {}, el("input", { type: "checkbox", value: v }), v)));
+}
+
+function fillFields(fields) {
+  for (const name of TEXT_FIELDS) $(`f-${name}`).value = fields[name] ?? "";
+  for (const name of ["focus", "needs"]) {
+    for (const box of $(`f-${name}`).querySelectorAll("input")) {
+      box.checked = (fields[name] || []).includes(box.value);
+    }
+  }
+  for (const name of [...TEXT_FIELDS, "focus", "needs"]) $(`q-${name}`).textContent = "";
+  for (const e of fields.evidence || []) {
+    const q = $(`q-${e.field}`);
+    q.textContent = (q.textContent ? q.textContent + " · " : "From your description: ") + `“${e.quote}”`;
+  }
+}
+
+function readFields() {
+  const fields = {};
+  for (const name of TEXT_FIELDS) {
+    const value = $(`f-${name}`).value.trim();
+    fields[name] = value === "" ? null : name === "budget" ? Number(value) : value;
+  }
+  for (const name of ["focus", "needs"]) {
+    fields[name] = [...$(`f-${name}`).querySelectorAll("input:checked")].map((b) => b.value);
+  }
+  return fields;
+}
+
+function deadlineText(g) {
+  return g.deadline ? `Deadline ${g.deadline}` : `Deadline not listed${g.deadline_note ? `: ${g.deadline_note}` : ""}`;
+}
+
+function source(g) {
+  return el("div", {},
+    el("blockquote", {}, `“${g.eligibility_sentence}”`),
+    el("a", { href: g.source_url, target: "_blank", rel: "noopener" }, `Source: ${g.funder}`));
+}
+
+function matchCard(g) {
+  const save = el("button", { type: "button", className: "secondary" }, "Save to tracker");
+  save.onclick = () => busy(save, () => saveGrant(g.slug, save));
+  return el("div", { className: "grant" },
+    el("h3", {}, g.name),
+    el("div", { className: "meta" }, `${g.amount} · ${deadlineText(g)}`),
+    el("p", {}, el("strong", {}, "Why it fits: "), g.reason),
+    source(g),
+    g.to_check.length ? el("div", { className: "note" }, "Check before applying: " + g.to_check.join(" ")) : null,
+    el("p", {}, save));
+}
+
+function otherCard(g) {
+  return el("div", { className: "grant" },
+    el("h3", {}, g.name),
+    el("p", {}, el("strong", {}, "Why not: "), g.reason),
+    source(g));
+}
+
+function renderResults(results) {
+  $("results").classList.remove("hidden");
+  show("matches", results.matches.length
+    ? el("div", {}, ...results.matches.map(matchCard))
+    : el("p", {}, "No open grants fit yet."));
+  show("excluded", results.excluded.length
+    ? el("details", {}, el("summary", {}, `Not eligible (${results.excluded.length})`), ...results.excluded.map(otherCard))
+    : "");
+  show("closed", results.closed.length
+    ? el("details", {}, el("summary", {}, `Closed (${results.closed.length})`), ...results.closed.map(otherCard))
+    : "");
+}
+
+async function saveGrant(slug, button) {
+  try {
+    if (!token) {
+      const created = await api("POST", "/api/organizations",
+        { description: $("org-profile").value, fields: readFields() });
+      token = created.access_token;
+      history.pushState(null, "", `/t/${token}`);
+    }
+    await api("POST", `/api/organizations/${token}/saved`, { slug });
+    button.textContent = "Saved";
+    await loadTracker();
+  } catch (err) {
+    button.after(el("div", { className: "error" }, err.message));
+  }
+}
+
+function statusSelect(g) {
+  const select = el("select", { "aria-label": `Status for ${g.name}` },
+    ...STATUSES.map((s) => el("option", { value: s, selected: s === g.status }, s)));
+  let saved = g.status;
+  select.onchange = async () => {
+    show("tracker-msg");
+    try {
+      await api("PATCH", `/api/organizations/${token}/saved/${g.slug}`, { status: select.value });
+      saved = select.value;
+    } catch (err) {
+      select.value = saved;  // the record kept its old value, so show that one
+      show("tracker-msg", el("div", { className: "error" }, `Could not change the status: ${err.message}`));
+    }
+  };
+  return select;
+}
+
+function renderTracker(rows) {
+  $("tracker").classList.remove("hidden");
+  $("private-link").value = `${location.origin}/t/${token}`;
+  if (!rows.length) { show("tracker-list", el("p", {}, "Nothing saved yet.")); return; }
+  show("tracker-list", el("table", {},
+    el("thead", {}, el("tr", {}, el("th", {}, "Grant"), el("th", {}, "Deadline"), el("th", {}, "Status"))),
+    el("tbody", {}, ...rows.map((g) => el("tr", {},
+      el("td", {}, el("a", { href: g.source_url, target: "_blank", rel: "noopener" }, g.name),
+        el("div", { className: "meta" }, `${g.funder} · ${g.amount}`)),
+      el("td", {}, g.deadline || "Not listed"),
+      el("td", {}, statusSelect(g)))))));
+}
+
+async function loadTracker() {
+  const body = await api("GET", `/api/organizations/${token}`);
+  renderTracker(body.tracker);
+  return body.organization;
+}
+
+$("read-btn").onclick = () => busy($("read-btn"), async () => {
+  show("describe-msg");
+  try {
+    const result = await api("POST", "/api/profile", { description: $("org-profile").value });
+    fillFields(result.fields);
+    show("questions", ...result.follow_up_questions.map((q) => el("div", { className: "note" }, q)));
+    $("confirm").classList.remove("hidden");
+    $("confirm").scrollIntoView({ behavior: "smooth" });
+  } catch (err) {
+    show("describe-msg", el("div", { className: "error" }, err.message));
+  }
+});
+
+$("match-btn").onclick = () => busy($("match-btn"), async () => {
+  show("confirm-msg");
+  try {
+    const results = await api("POST", "/api/matches", readFields());
+    show("questions", ...results.follow_up_questions.map((q) => el("div", { className: "note" }, q)));
+    if (results.follow_up_questions.length) { $("results").classList.add("hidden"); return; }
+    renderResults(results);
+    $("results").scrollIntoView({ behavior: "smooth" });
+  } catch (err) {
+    show("confirm-msg", el("div", { className: "error" }, err.message));
+  }
+});
+
+$("copy-btn").onclick = () => navigator.clipboard.writeText($("private-link").value);
+
+buildChecks("f-focus", FOCUS);
+buildChecks("f-needs", NEEDS);
+
+if (token) {
+  loadTracker().then((org) => {
+    $("org-profile").value = org.description;
+    fillFields(org);
+    $("confirm").classList.remove("hidden");
+  }).catch((err) => show("describe-msg", el("div", { className: "error" }, err.message)));
+}
+</script>
+</body>
+</html>
