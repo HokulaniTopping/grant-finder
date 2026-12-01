@@ -7,6 +7,7 @@ from app.rules import (
     match_score,
     normalize_island,
     org_type_eligibility,
+    quote_in_text,
     requires_location,
 )
 
@@ -173,3 +174,23 @@ def test_501c3_qualifies_for_grant_open_to_any_nonprofit() -> None:
     grant = {"org_types": ["nonprofit"]}
     assert org_type_eligibility({"org_type": "501(c)(3)"}, grant).status == "eligible"
     assert org_type_eligibility({"org_type": "fiscally sponsored"}, grant).status == "ineligible"
+
+
+# quote_in_text: an extracted field counts only if its quote is really in the profile.
+
+
+def test_quote_in_text_exact_match() -> None:
+    assert quote_in_text("501(c)(3) on O'ahu", "We're a 501(c)(3) on O'ahu with 4 staff.")
+
+
+def test_quote_in_text_ignores_case_spacing_and_okina() -> None:
+    text = "We serve  Waiʻanae\nfamilies."
+    assert quote_in_text("serve waianae families", text)
+
+
+def test_quote_in_text_rejects_words_not_in_profile() -> None:
+    assert not quote_in_text("Hawai'i Island", "We're a 501(c)(3) on O'ahu.")
+
+
+def test_quote_in_text_rejects_empty_quote() -> None:
+    assert not quote_in_text("   ", "anything")

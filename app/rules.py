@@ -175,3 +175,23 @@ def match_score(profile: dict[str, object], grant: dict[str, object]) -> int:
     focus = _lowered(profile.get("focus")) & _lowered(grant.get("focus_areas"))
     needs = _lowered(profile.get("needs")) & _lowered(grant.get("uses"))
     return 2 * len(focus) + len(needs)
+
+
+def _plain_text(text: str) -> str:
+    cleaned = text.lower()
+    for mark in ("ʻ", "'", "‘", "’", "`"):
+        cleaned = cleaned.replace(mark, "")
+    cleaned = cleaned.translate(str.maketrans("āēīōū", "aeiou"))
+    return " ".join(cleaned.split())
+
+
+def quote_in_text(quote: str, text: str) -> bool:
+    """Return True when the quote really appears in the text.
+
+    Every extracted profile field must point to the words it came from. A field
+    whose quote is not in the user's description is treated as a guess and
+    dropped. Matching ignores case, spacing, the ʻokina, apostrophes, and macrons.
+    An empty quote never counts.
+    """
+    needle = _plain_text(quote)
+    return bool(needle) and needle in _plain_text(text)
