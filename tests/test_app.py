@@ -52,6 +52,10 @@ def test_matches_endpoint_asks_for_island_before_matching() -> None:
 
 
 def test_matches_endpoint_rejects_unknown_island() -> None:
-    response = client.post("/api/matches", json={"island": "atlantis"})
+    app.dependency_overrides[load_matching_grants] = load_grants
+    try:
+        response = client.post("/api/matches", json={"island": "atlantis"})
+    finally:
+        app.dependency_overrides.clear()
 
     assert response.status_code == 422
