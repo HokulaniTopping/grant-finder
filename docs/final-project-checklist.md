@@ -107,7 +107,7 @@ Everything the proposal promises, so the finished app covers all of it.
 
 ### Core feature 1: Profile → structured fields
 - [ ] Profile form where the user types a plain-language description (form exists, not wired up yet)
-- [ ] `app/agent.py` extracts org type, island, focus areas, population, budget, and needs
+- [x] `app/agent.py` extracts org type, island, focus areas, population, budget, and needs
 - [ ] User can review and confirm the extracted fields before matching
 - [ ] If location is missing, ask for it instead of guessing (`requires_location` rule exists; not connected to the flow yet)
 - [ ] If the profile is too short (e.g. "we help kupuna"), ask follow-up questions for org type, island, and budget
@@ -140,7 +140,7 @@ Each case should have a test or a recorded check.
 - [ ] 8. "we help kupuna": app asks follow-up questions before matching
 
 ### Acceptance criteria
-- [ ] AC1: For the O'ahu 501(c)(3) youth education profile, org type, island, focus area, and budget are extracted correctly
+- [ ] AC1: For the O'ahu 501(c)(3) youth education profile, org type, island, focus area, and budget are extracted correctly (passes with a fake model and in one live run; the evals will check it for real)
 - [ ] AC2: For that profile, relevant grants come first and ineligible ones are filtered out with a reason
 - [ ] AC3: With no island or location, the app asks for location before matching
 
@@ -156,11 +156,11 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 ### Tech stack
 - [x] FastAPI backend
 - [ ] Pydantic models validate structured data (profile fields, matches, tracker updates)
-- [ ] Pydantic AI implements the LLM agent
+- [x] Pydantic AI implements the LLM agent
 - [ ] Linked records in PostgreSQL on Neon
 - [ ] pgvector stores grant embeddings in the same database
 - [ ] Pydantic Evals runs the eval cases
-- [ ] Logfire traces agent calls
+- [ ] Logfire traces agent calls (code added; needs your LOGFIRE_TOKEN in .env and Secret Manager)
 - [x] uv manages dependencies; `uv.lock` committed
 - [x] Ruff, mypy, and pytest run in GitHub Actions (`.github/workflows/ci.yml`)
 - [ ] Dockerfile
@@ -170,7 +170,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 ### Core workflow (15 pts)
 - [ ] Browser interface backed by FastAPI for the proposal's user and task
 - [ ] Looks up relevant records from the database (grant listings)
-- [ ] Uses the LLM to extract profile fields, with structured output
+- [x] Uses the LLM to extract profile fields, with structured output
 - [ ] Shows the source behind each factual claim: eligibility sentence + source link for every match and exclusion, and the profile text behind each extracted field
 - [ ] Saves at least two linked kinds of records (organization → saved grants) so the user can reopen their work after a restart
 - [ ] User can return to their saved result (e.g. a tracker page with its own URL)
