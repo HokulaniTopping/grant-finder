@@ -23,6 +23,9 @@ def hawaii_today() -> date:
     return datetime.now(ZoneInfo("Pacific/Honolulu")).date()
 
 
+# Where a saved grant is in the application process. The database allows the same set.
+TrackerStatus = Literal["interested", "drafting", "submitted", "awarded", "declined"]
+
 DeadlineStatus = Literal["open", "closed", "unknown"]
 
 

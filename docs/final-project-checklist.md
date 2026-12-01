@@ -106,9 +106,9 @@ Everything the proposal promises, so the finished app covers all of it.
 - [ ] Check each listing against its source page and set `"verified": true`
 
 ### Core feature 1: Profile → structured fields
-- [ ] Profile form where the user types a plain-language description (form exists, not wired up yet)
+- [x] Profile form where the user types a plain-language description
 - [x] `app/agent.py` extracts org type, island, focus areas, population, budget, and needs
-- [ ] User can review and confirm the extracted fields before matching
+- [x] User can review and confirm the extracted fields before matching
 - [ ] If location is missing, ask for it instead of guessing (`requires_location` rule exists; not connected to the flow yet)
 - [ ] If the profile is too short (e.g. "we help kupuna"), ask follow-up questions for org type, island, and budget
 
@@ -123,10 +123,10 @@ Everything the proposal promises, so the finished app covers all of it.
 - [x] `POST /api/matches` returns real matches from Neon (replaced the `/api/grants` placeholder)
 
 ### Core feature 3: Save and track
-- [ ] User can save a grant to their tracker
-- [ ] User can update a saved grant's application status
-- [ ] Tracker page lists saved grants with deadline and status
-- [ ] Saved grants and statuses are stored in the database
+- [x] User can save a grant to their tracker
+- [x] User can update a saved grant's application status
+- [x] Tracker page lists saved grants with deadline and status
+- [x] Saved grants and statuses are stored in the database
 
 ### Sample input set (proposal table)
 Each case should have a test or a recorded check.
@@ -160,7 +160,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [ ] Linked records in PostgreSQL on Neon
 - [ ] pgvector stores grant embeddings in the same database
 - [ ] Pydantic Evals runs the eval cases
-- [ ] Logfire traces agent calls (code added; needs your LOGFIRE_TOKEN in .env and Secret Manager)
+- [x] Logfire traces agent calls (local runs confirmed in Live; Cloud Run still needs LOGFIRE_TOKEN in Secret Manager)
 - [x] uv manages dependencies; `uv.lock` committed
 - [x] Ruff, mypy, and pytest run in GitHub Actions (`.github/workflows/ci.yml`)
 - [ ] Dockerfile
@@ -172,7 +172,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [ ] Looks up relevant records from the database (grant listings)
 - [x] Uses the LLM to extract profile fields, with structured output
 - [x] Shows the source behind each factual claim: eligibility sentence + source link for every match and exclusion, and the profile text behind each extracted field
-- [ ] Saves at least two linked kinds of records (organization → saved grants) so the user can reopen their work after a restart
+- [x] Saves at least two linked kinds of records (organization → saved grants) so the user can reopen their work after a restart
 - [ ] User can return to their saved result (e.g. a tracker page with its own URL)
 
 ### Semantic feature (10 pts)
@@ -191,7 +191,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 
 ### Tests and CI (5 pts)
 - [ ] In `docs/proposal.md`, link each acceptance criterion to the test that checks it
-- [ ] Test the failure case: an invalid tracker edit shows an error and the saved record keeps its original values
+- [x] Test the failure case: an invalid tracker edit shows an error and the saved record keeps its original values (`test_invalid_status_edit_shows_error_and_keeps_saved_value`)
 - [ ] pytest, Ruff, and mypy pass in the latest GitHub Actions run on the default branch
 - [ ] Decide whether to rename `master` to `main` (the requirements say `main`)
 

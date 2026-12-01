@@ -1,6 +1,5 @@
 import os
 import secrets
-from collections.abc import Iterator
 from datetime import date
 
 import psycopg
@@ -15,15 +14,6 @@ load_dotenv()
 pytestmark = pytest.mark.skipif(
     not os.getenv("DATABASE_URL"), reason="DATABASE_URL is not set"
 )
-
-
-@pytest.fixture
-def conn() -> Iterator[psycopg.Connection]:
-    with (
-        psycopg.connect(os.environ["DATABASE_URL"]) as conn,
-        conn.transaction(force_rollback=True),  # undo everything the test writes
-    ):
-        yield conn
 
 
 def _add_org(conn: psycopg.Connection, description: str) -> tuple[int, str]:
@@ -66,7 +56,8 @@ def test_tracker_lists_saved_grants_by_deadline_with_unknown_last(
     _save(conn, busy_id, sooner, "submitted")
     _save(conn, other_id, later, "declined")  # another org's tracker must not appear
 
-    assert tracker_grants(conn, busy_token) == [
+    rows = tracker_grants(conn, busy_token)
+    assert [(g["name"], g["status"], g["deadline"]) for g in rows] == [
         ("Sooner grant", "submitted", date(2026, 12, 1)),
         ("Later grant", "interested", date(2027, 3, 1)),
         ("Rolling grant", "drafting", None),

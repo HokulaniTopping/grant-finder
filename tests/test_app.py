@@ -11,6 +11,13 @@ def test_home_page_loads() -> None:
     response = client.get("/")
     assert response.status_code == 200
     assert "Grant Finder" in response.text
+    assert 'id="org-profile"' in response.text
+
+
+def test_tracker_link_serves_the_page() -> None:
+    response = client.get("/t/some-token")
+    assert response.status_code == 200
+    assert "Your tracker" in response.text
 
 
 def test_matches_endpoint_ranks_grants_with_sources() -> None:

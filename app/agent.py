@@ -57,7 +57,9 @@ class ProfileFields(BaseModel):
     island: Island | None = None
     location: str | None = Field(default=None, description="Town or district.")
     population: str | None = Field(default=None, description="Who the organization serves.")
-    budget: int | None = Field(default=None, ge=0, description="Annual budget in dollars.")
+    budget: int | None = Field(
+        default=None, ge=0, le=2_000_000_000, description="Annual budget in dollars."
+    )
     focus: list[FocusArea] = []
     needs: list[FundingUse] = []
     evidence: list[Evidence] = []
