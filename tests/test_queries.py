@@ -7,7 +7,9 @@ import psycopg
 import pytest
 from dotenv import load_dotenv
 
-from db.queries import tracker_grants
+from app.grants import load_grants
+from app.queries import matching_grants, tracker_grants
+from app.rules import rank_grants
 
 load_dotenv()
 pytestmark = pytest.mark.skipif(
@@ -78,3 +80,39 @@ def test_tracker_with_no_saved_grants_is_empty(conn: psycopg.Connection) -> None
 
 def test_unknown_token_returns_nothing(conn: psycopg.Connection) -> None:
     assert tracker_grants(conn, "not-a-real-token") == []
+
+
+def test_grant_with_no_listed_org_types_loads_as_none(conn: psycopg.Connection) -> None:
+    grant_id = _add_grant(conn, "test-types", "No types grant", None)
+    conn.execute(
+        "INSERT INTO grant_islands (grant_id, island) VALUES (%s, 'maui')", (grant_id,)
+    )
+
+    grant = next(g for g in matching_grants(conn) if g["id"] == "test-types")
+
+    assert grant["org_types"] is None
+    assert grant["islands"] == ["maui"]
+    assert grant["focus_areas"] == []
+
+
+def test_grants_from_database_rank_the_same_as_the_data_file(
+    conn: psycopg.Connection,
+) -> None:
+    profile = {
+        "org_type": "501(c)(3)",
+        "island": "oahu",
+        "budget": 350000,
+        "focus": ["youth education", "STEM", "Hawaiian culture"],
+        "needs": ["equipment", "programs"],
+    }
+    today = date(2026, 11, 1)
+    seeded = {g["id"] for g in load_grants()}
+    from_db = [g for g in matching_grants(conn) if g["id"] in seeded]
+
+    db_results = rank_grants(profile, from_db, today)
+    file_results = rank_grants(profile, load_grants(), today)
+
+    for kind in ("matches", "excluded", "closed"):
+        assert [r.slug for r in getattr(db_results, kind)] == [
+            r.slug for r in getattr(file_results, kind)
+        ], kind
