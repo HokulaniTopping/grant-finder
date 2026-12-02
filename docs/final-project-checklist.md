@@ -19,7 +19,7 @@
 
 ## Cleanup
 
-- [ ] Remove the stray `Grant Finder_ ICS 603 Final Project Proposal (1).md` from the repo root (duplicate of `docs/proposal.md`)
+- [x] Remove the stray `Grant Finder_ ICS 603 Final Project Proposal (1).md` from the repo root (duplicate of `docs/proposal.md`)
 
 ## Database (take-home guide: Design Your Project's Database)
 
@@ -96,7 +96,7 @@ Everything the proposal promises, so the finished app covers all of it.
 ### Research and open questions
 - [ ] Interview one Hawaii nonprofit staff member about how they search for grants now
 - [ ] Confirm which grant sources matter most to them
-- [ ] Decide whether matching is rule-based, AI-assisted, or a mix, and record the decision in the proposal
+- [x] Decide whether matching is rule-based, AI-assisted, or a mix, and record the decision in the proposal
 - [x] Add a **Saved records** answer to the proposal (also needed for the database work)
 
 ### Grant data
@@ -194,7 +194,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [ ] Explain how the synthetic profiles were checked against real user inputs (the staff interview helps here)
 
 ### Tests and CI (5 pts)
-- [ ] In `docs/proposal.md`, link each acceptance criterion to the test that checks it
+- [x] In `docs/proposal.md`, link each acceptance criterion to the test that checks it
 - [x] Test the failure case: an invalid tracker edit shows an error and the saved record keeps its original values (`test_invalid_status_edit_shows_error_and_keeps_saved_value`)
 - [x] pytest, Ruff, and mypy pass in the latest GitHub Actions run on the default branch
 - [ ] Decide whether to rename `master` to `main` (the requirements say `main`)
@@ -209,9 +209,9 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 
 ### Repository (5 pts)
 - [x] Build through pull requests
-- [ ] Update `AGENTS.md` and `docs/proposal.md` to describe the app as built
-- [ ] README links to the live app and the recorded demo
-- [ ] README diagram: browser → FastAPI on Cloud Run → agent → Neon (Postgres + pgvector) → model API and Logfire
+- [x] Update `AGENTS.md` and `docs/proposal.md` to describe the app as built
+- [ ] README links to the live app and the recorded demo (README has placeholders for both)
+- [x] README diagram: browser → FastAPI on Cloud Run → agent → Neon (Postgres + pgvector) → model API and Logfire
 - [ ] Repository is public, or both instructors and both TAs are collaborators
 
 ### Presentation (30 pts)
