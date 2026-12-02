@@ -86,6 +86,10 @@ Rules:
 - Only fill a field when the description states it. Never guess. Leave it empty otherwise.
 - For every field you fill, add one evidence entry whose quote is copied word for word
   from the description. A field without a matching quote will be thrown away.
+- org_type: the organization's legal type, using one of these when it fits:
+  "501(c)(3)", "fiscally sponsored", "nonprofit", or "public school". A school run by
+  the state or a district is a "public school"; "501c3" is "501(c)(3)"; a group with a
+  fiscal sponsor is "fiscally sponsored".
 - island: use one of the listed keys. Fill it only when the description names the island
   or a town on it, and quote those words.
 - budget: whole dollars, so "around $350k" is 350000.
