@@ -30,7 +30,7 @@ Done when `db/migrations/`, `db/seed.py`, `db/queries.py`, `tests/test_queries.p
 
 ### Step 1: Create the database
 - [x] Create a new Neon project just for Grant Finder
-- [ ] Put `DATABASE_URL` and `DBMATE_NO_DUMP_SCHEMA=true` in `.env`
+- [x] Put `DATABASE_URL` and `DBMATE_NO_DUMP_SCHEMA=true` in `.env`
 - [x] Confirm `.env` is in `.gitignore`
 - [x] Create `.env.example` with sample values only (committed)
 - [x] `uv add "psycopg[binary]" python-dotenv`
@@ -59,14 +59,14 @@ Done when `db/migrations/`, `db/seed.py`, `db/queries.py`, `tests/test_queries.p
 - [x] Every foreign key states its `ON DELETE` behavior
 
 ### Step 5: Run the migration
-- [ ] `npx dbmate status` shows the file pending
-- [ ] `npx dbmate migrate`
-- [ ] `npx dbmate status` shows `Pending: 0`
+- [x] `npx dbmate status` shows the file pending
+- [x] `npx dbmate migrate`
+- [x] `npx dbmate status` shows `Pending: 0`
 
 ### Step 6: Load sample data
 - [x] Write `db/seed.py` (stops if rows exist, one transaction, `RETURNING id`, `%s` parameters, 3–8 rows per table)
 - [x] Sample rows include a parent with no children, a parent with several, a NULL optional column, and long text or an apostrophe (e.g. "O'ahu")
-- [ ] Read it, then run `uv run python db/seed.py` once
+- [x] Read it, then run `uv run python db/seed.py` once
 
 ### Step 7: Write the test first
 - [x] Pick one question the app asks its data
@@ -82,7 +82,7 @@ Done when `db/migrations/`, `db/seed.py`, `db/queries.py`, `tests/test_queries.p
 - [x] Commit on a branch: `db/migrations/`, `db/seed.py`, `db/queries.py`, `tests/test_queries.py`, `.env.example`, `docs/proposal.md`, `pyproject.toml`, `uv.lock`
 - [x] PR description lists each relationship and its kind
 - [x] Confirm `.env` is not in the diff
-- [ ] Merge after review
+- [x] Merge after review
 
 ### Rules going forward
 - Every schema change is a new migration; never edit one that has already run
@@ -109,8 +109,8 @@ Everything the proposal promises, so the finished app covers all of it.
 - [x] Profile form where the user types a plain-language description
 - [x] `app/agent.py` extracts org type, island, focus areas, population, budget, and needs
 - [x] User can review and confirm the extracted fields before matching
-- [ ] If location is missing, ask for it instead of guessing (`requires_location` rule exists; not connected to the flow yet)
-- [ ] If the profile is too short (e.g. "we help kupuna"), ask follow-up questions for org type, island, and budget
+- [x] If location is missing, ask for it instead of guessing
+- [x] If the profile is too short (e.g. "we help kupuna"), ask follow-up questions for org type, island, and budget
 
 ### Core feature 2: Rank and explain matches
 - [x] Island/location eligibility rule: exclude grants restricted to other islands
@@ -145,7 +145,7 @@ Each case should have a test or a recorded check.
 - [x] AC3: With no island or location, the app asks for location before matching
 
 ### End-to-end workflow
-- [ ] A user can go from profile form → confirm fields → review matches → save to tracker → update status, all in the running app
+- [ ] A user can go from profile form → confirm fields → review matches → save to tracker → update status, all in the running app (each step works in the browser and in API tests; try one real save yourself to tick this)
 
 ## Final project requirements (Module 12)
 
@@ -155,25 +155,26 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 
 ### Tech stack
 - [x] FastAPI backend
-- [ ] Pydantic models validate structured data (profile fields, matches, tracker updates)
+- [x] Pydantic models validate structured data (profile fields, matches, tracker updates)
 - [x] Pydantic AI implements the LLM agent
-- [ ] Linked records in PostgreSQL on Neon
+- [x] Linked records in PostgreSQL on Neon
 - [ ] pgvector stores grant embeddings in the same database
 - [ ] Pydantic Evals runs the eval cases
 - [x] Logfire traces agent calls (local runs confirmed in Live; Cloud Run still needs LOGFIRE_TOKEN in Secret Manager)
 - [x] uv manages dependencies; `uv.lock` committed
 - [x] Ruff, mypy, and pytest run in GitHub Actions (`.github/workflows/ci.yml`)
 - [x] Dockerfile (and .dockerignore)
+- [x] Docker container connects to Neon with secrets passed in at run time (`docker run --env-file .env`), none baked into the image
 - [ ] Deployed to Google Cloud Run
 - [ ] Credentials stored in Google Secret Manager
 
 ### Core workflow (15 pts)
-- [ ] Browser interface backed by FastAPI for the proposal's user and task
-- [ ] Looks up relevant records from the database (grant listings)
+- [x] Browser interface backed by FastAPI for the proposal's user and task
+- [x] Looks up relevant records from the database (grant listings)
 - [x] Uses the LLM to extract profile fields, with structured output
 - [x] Shows the source behind each factual claim: eligibility sentence + source link for every match and exclusion, and the profile text behind each extracted field
 - [x] Saves at least two linked kinds of records (organization → saved grants) so the user can reopen their work after a restart
-- [ ] User can return to their saved result (e.g. a tracker page with its own URL)
+- [x] User can return to their saved result (private tracker link `/t/{token}`)
 
 ### Semantic feature (10 pts)
 - [ ] Embed each grant listing and store it in a pgvector column
@@ -192,7 +193,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 ### Tests and CI (5 pts)
 - [ ] In `docs/proposal.md`, link each acceptance criterion to the test that checks it
 - [x] Test the failure case: an invalid tracker edit shows an error and the saved record keeps its original values (`test_invalid_status_edit_shows_error_and_keeps_saved_value`)
-- [ ] pytest, Ruff, and mypy pass in the latest GitHub Actions run on the default branch
+- [x] pytest, Ruff, and mypy pass in the latest GitHub Actions run on the default branch
 - [ ] Decide whether to rename `master` to `main` (the requirements say `main`)
 
 ### Deployment and spending controls (5 pts)
