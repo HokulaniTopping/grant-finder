@@ -181,7 +181,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [x] A feature the user can try: semantic search ("describe what you need") over grants, or "similar grants" from a saved grant
 - [x] Instructor feedback: pgvector pulls the 10 nearest grants before the rules score them
 - [x] Instructor feedback: each listing stores `retrieved_on`, shown next to the deadline
-- [ ] Run the new migration on Neon, then `uv run python -m db.embed_grants` once
+- [x] Run the new migration on Neon, then `uv run python -m db.embed_grants` once
 
 ### Evaluation (10 pts)
 - [ ] Versioned Pydantic Evals set with at least 15 cases (input + expected result); the 8 proposal cases count
