@@ -94,7 +94,7 @@ PostgreSQL on Neon, raw SQL, created through dbmate migrations.
 | Table | One row stores | Key columns |
 |---|---|---|
 | `organizations` | one nonprofit profile | private `access_token` (unique), the typed `description` (required), extracted `name`, `org_type`, `island`, `location`, `population`, `budget` (all optional until confirmed), `created_at` |
-| `grants` | one public grant listing | `slug` (unique), `name`, `funder`, `source_url`, `eligibility_sentence`, `amount_text` (all required), `deadline` (date, optional), `deadline_note`, `verified`, `embedding` (vector(1536), optional until generated) |
+| `grants` | one public grant listing | `slug` (unique), `name`, `funder`, `source_url`, `eligibility_sentence`, `amount_text`, `retrieved_on` (date the listing was last read from its source; all required), `deadline` (date, optional), `deadline_note`, `verified`, `embedding` (vector(1536), optional until generated, with an HNSW cosine index) |
 | `saved_grants` | one grant on one organization's tracker | `status` (required, one of interested, drafting, submitted, awarded, declined), `saved_at`, `updated_at` |
 | `focus_areas` | one topic from the shared vocabulary (e.g. youth education) | `name` (unique) |
 | `funding_uses` | one thing grant money can pay for (e.g. equipment) | `name` (unique) |
@@ -119,6 +119,12 @@ PostgreSQL on Neon, raw SQL, created through dbmate migrations.
 - Only the current status is stored, not a history of changes.
 - A grant whose listing does not state which org types qualify has no `grant_org_types` rows; the eligibility rule then reports "unknown" rather than guessing.
 - An organization's `org_type` is free text because extraction may return types the app does not list; its `island` is limited to the known island keys.
+
+## Instructor feedback and how it was addressed
+
+**Retrieval before scoring.** Matching does not call the model once per grant: the model only reads the profile, and the rules in `app/rules.py` filter and rank grants without model calls. To keep matching fast as listings grow (for example, from the Grants.gov API), the app embeds the profile and asks pgvector for the 10 grants nearest in meaning before the rules run. Grants without an embedding yet are always included, and if the embedding call fails, matching falls back to every grant. Among grants with the same rule score, the one closer in meaning ranks first.
+
+**Stale listings.** Each grant stores `retrieved_on`, the date it was last read from its source page. The app shows it next to the deadline ("listing checked 2026-11-23") on matches, search results, and the tracker, so users know when to double-check the source. Update it whenever a listing is re-verified.
 
 ## Up to three core features
 

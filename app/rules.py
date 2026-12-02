@@ -237,6 +237,8 @@ class GrantResult:
     score: int
     reason: str
     to_check: tuple[str, ...] = ()
+    retrieved_on: str | None = None
+    similarity: float | None = None
 
 
 @dataclass(frozen=True)
@@ -269,15 +271,18 @@ def _fit_reason(profile: dict[str, object], grant: dict[str, object]) -> str:
     return "You look eligible, but it shares none of your focus areas or needs."
 
 
-def _deadline_text(grant: dict[str, object]) -> str | None:
-    raw = grant.get("deadline")
+def _date_text(raw: object) -> str | None:
     if isinstance(raw, date):
         return raw.isoformat()
     return str(raw) if raw else None
 
 
 def _result(
-    grant: dict[str, object], score: int, reason: str, to_check: list[str]
+    grant: dict[str, object],
+    score: int,
+    reason: str,
+    to_check: list[str],
+    similarity: float | None = None,
 ) -> GrantResult:
     note = grant.get("deadline_note")
     return GrantResult(
@@ -285,23 +290,30 @@ def _result(
         name=str(grant["name"]),
         funder=str(grant["funder"]),
         amount=str(grant["amount"]),
-        deadline=_deadline_text(grant),
+        deadline=_date_text(grant.get("deadline")),
         deadline_note=str(note) if note else None,
         source_url=str(grant["source_url"]),
         eligibility_sentence=str(grant["eligibility_sentence"]),
         score=score,
         reason=reason,
         to_check=tuple(to_check),
+        retrieved_on=_date_text(grant.get("retrieved_on")),
+        similarity=similarity,
     )
 
 
-def _rank_key(result: GrantResult) -> tuple[int, int, str, str]:
-    # Highest score first, then the soonest deadline, with unknown deadlines last.
-    return (-result.score, result.deadline is None, result.deadline or "", result.name)
+def _rank_key(result: GrantResult) -> tuple[int, float, bool, str, str]:
+    # Highest score first, then closest in meaning, then the soonest deadline,
+    # with unknown deadlines last.
+    closeness = -(result.similarity or 0.0)
+    return (-result.score, closeness, result.deadline is None, result.deadline or "", result.name)
 
 
 def rank_grants(
-    profile: dict[str, object], grants: list[dict[str, object]], today: date
+    profile: dict[str, object],
+    grants: list[dict[str, object]],
+    today: date,
+    similarity: dict[str, float] | None = None,
 ) -> MatchResults:
     """Sort grants into ranked matches, exclusions with a reason, and closed grants.
 
@@ -309,7 +321,8 @@ def rank_grants(
     instead. A grant that fails the island or org type rule is excluded with that
     rule's reason. An eligible grant whose deadline has passed is closed. Both of
     those lists are sorted by name. Every
-    other grant is a match, ranked by match_score. Rules that could not decide, and
+    other grant is a match, ranked by match_score, with ties going to the grant
+    closest in meaning to the profile (`similarity`, by slug). Rules that could not decide, and
     unlisted deadlines, are listed under to_check rather than hidden.
     """
     questions = follow_up_questions(profile)
@@ -330,6 +343,25 @@ def rank_grants(
                 note = str(grant.get("deadline_note") or "check the source").rstrip(".")
                 to_check.append(f"Deadline not listed: {note}.")
             score = match_score(profile, grant)
-            matches.append(_result(grant, score, _fit_reason(profile, grant), to_check))
+            close = (similarity or {}).get(str(grant["id"]))
+            matches.append(_result(grant, score, _fit_reason(profile, grant), to_check, close))
     by_name = sorted(excluded, key=lambda r: r.name), sorted(closed, key=lambda r: r.name)
     return MatchResults([], sorted(matches, key=_rank_key), *by_name)
+
+
+def search_results(
+    grants: list[dict[str, object]], similarity: dict[str, float], today: date
+) -> list[GrantResult]:
+    """Grants found by meaning, closest first.
+
+    Eligibility rules are not applied, but a grant whose deadline has passed says so.
+    """
+    found = [g for g in grants if str(g["id"]) in similarity]
+    found.sort(key=lambda g: -similarity[str(g["id"])])
+    results = []
+    for g in found:
+        closed = deadline_status(g, today) == "closed"
+        notes = ["The deadline has passed."] if closed else []
+        reason = "Close in meaning to your search."
+        results.append(_result(g, 0, reason, notes, similarity[str(g["id"])]))
+    return results

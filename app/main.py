@@ -5,14 +5,31 @@ import logfire
 import psycopg
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Query as QueryParam
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, StringConstraints
 from pydantic_ai.models import Model
 
 from app import queries
-from app.agent import ExtractedProfile, ProfileFields, extract_profile, gateway_model
-from app.db import get_conn, load_matching_grants
-from app.rules import MatchResults, TrackerStatus, hawaii_today, rank_grants
+from app.agent import (
+    EmbedQuery,
+    ExtractedProfile,
+    ProfileFields,
+    extract_profile,
+    gateway_model,
+    profile_text,
+    query_embedder,
+)
+from app.db import get_conn
+from app.rules import (
+    GrantResult,
+    MatchResults,
+    TrackerStatus,
+    hawaii_today,
+    rank_grants,
+    search_results,
+)
+from app.search import SHORTLIST_SIZE, similar_grants
 
 # Local runs read .env; on Cloud Run the values come from Secret Manager instead.
 load_dotenv()
@@ -29,10 +46,20 @@ Description = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)
 ]
 Conn = Annotated[psycopg.Connection, Depends(get_conn)]
+Embed = Annotated[EmbedQuery, Depends(query_embedder)]
+Query = Annotated[
+    str, QueryParam(min_length=1, max_length=500), StringConstraints(strip_whitespace=True)
+]
 
 
 class ProfileRequest(BaseModel):
     description: Description
+
+
+class MatchRequest(ProfileFields):
+    """The confirmed fields, plus the description so search can use its own words."""
+
+    description: str | None = None
 
 
 class NewOrganization(BaseModel):
@@ -74,11 +101,19 @@ async def profile(
 
 
 @app.post("/api/matches")
-def matches(
-    fields: ProfileFields,
-    grants: Annotated[list[dict[str, object]], Depends(load_matching_grants)],
-) -> MatchResults:
-    return rank_grants(fields.model_dump(), grants, hawaii_today())
+async def matches(request: MatchRequest, conn: Conn, embed: Embed) -> MatchResults:
+    fields = request.model_dump(exclude={"description"})
+    text = profile_text(request.description, fields)
+    similarity = await similar_grants(conn, embed, text, SHORTLIST_SIZE)
+    grants = queries.matching_grants(conn, only=list(similarity) if similarity else None)
+    return rank_grants(fields, grants, hawaii_today(), similarity)
+
+
+@app.get("/api/search")
+async def search(q: Query, conn: Conn, embed: Embed) -> list[GrantResult]:
+    similarity = await similar_grants(conn, embed, q, limit=5)
+    grants = queries.matching_grants(conn, only=list(similarity)) if similarity else []
+    return search_results(grants, similarity, hawaii_today())
 
 
 @app.post("/api/organizations", status_code=201)

@@ -29,8 +29,11 @@ def _add_org(conn: psycopg.Connection, description: str) -> tuple[int, str]:
 def _add_grant(conn: psycopg.Connection, slug: str, name: str, deadline: date | None) -> int:
     row = conn.execute(
         "INSERT INTO grants (slug, name, funder, source_url, eligibility_sentence, "
-        "amount_text, deadline) VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING id",
-        (slug, name, "Test funder", "https://example.org", "Open to nonprofits.", "$1", deadline),
+        "amount_text, deadline, retrieved_on) VALUES (%s, %s, %s, %s, %s, %s, %s, %s) RETURNING id",
+        (
+            slug, name, "Test funder", "https://example.org", "Open to nonprofits.", "$1",
+            deadline, date(2026, 11, 23),
+        ),
     ).fetchone()
     assert row is not None
     return row[0]

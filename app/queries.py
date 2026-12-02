@@ -76,7 +76,7 @@ def tracker_grants(conn: psycopg.Connection, access_token: str) -> list[dict[str
     cur = conn.execute(
         """
         SELECT grants.slug, grants.name, grants.funder, grants.amount_text AS amount,
-               grants.deadline, grants.deadline_note, grants.source_url,
+               grants.deadline, grants.deadline_note, grants.retrieved_on, grants.source_url,
                saved_grants.status, saved_grants.updated_at
         FROM organizations
         JOIN saved_grants ON saved_grants.organization_id = organizations.id
@@ -130,16 +130,20 @@ def update_status(conn: psycopg.Connection, access_token: str, slug: str, status
     return cur.rowcount == 1
 
 
-def matching_grants(conn: psycopg.Connection) -> list[dict[str, object]]:
-    """Every grant with its lists, in the shape the rules in app/rules.py expect.
+def matching_grants(
+    conn: psycopg.Connection, only: list[str] | None = None
+) -> list[dict[str, object]]:
+    """Grants with their lists, in the shape the rules in app/rules.py expect.
 
+    With `only`, returns those grants plus every grant not embedded yet, so a
+    grant is never left out of matching just because it has no embedding.
     A grant with no accepted org types gets org_types None, so the org type rule
     reports "unknown" instead of treating it as open to everyone.
     """
     rows = conn.execute(
         """
         SELECT g.slug, g.name, g.funder, g.source_url, g.eligibility_sentence,
-               g.amount_text, g.deadline, g.deadline_note,
+               g.amount_text, g.deadline, g.deadline_note, g.retrieved_on,
                ARRAY(SELECT island FROM grant_islands
                      WHERE grant_id = g.id ORDER BY island),
                ARRAY(SELECT org_type FROM grant_org_types
@@ -151,15 +155,56 @@ def matching_grants(conn: psycopg.Connection) -> list[dict[str, object]]:
                      JOIN funding_uses u ON u.id = gu.funding_use_id
                      WHERE gu.grant_id = g.id ORDER BY u.name)
         FROM grants g
+        WHERE %(only)s::text[] IS NULL
+           OR g.slug = ANY(%(only)s::text[])
+           OR g.embedding IS NULL
         ORDER BY g.slug
-        """
+        """,
+        {"only": only},
     ).fetchall()
     keys = (
         "id", "name", "funder", "source_url", "eligibility_sentence",
-        "amount", "deadline", "deadline_note", "islands", "org_types",
-        "focus_areas", "uses",
+        "amount", "deadline", "deadline_note", "retrieved_on", "islands",
+        "org_types", "focus_areas", "uses",
     )
     grants = [dict(zip(keys, row, strict=True)) for row in rows]
     for grant in grants:
         grant["org_types"] = grant["org_types"] or None
     return grants
+
+
+def _vector(values: list[float]) -> str:
+    return "[" + ",".join(repr(float(v)) for v in values) + "]"
+
+
+def nearest_grants(
+    conn: psycopg.Connection, embedding: list[float], limit: int
+) -> dict[str, float]:
+    """The grants nearest in meaning, closest first, as slug -> cosine similarity."""
+    rows = conn.execute(
+        """
+        SELECT slug, 1 - (embedding <=> %(v)s::vector) AS similarity
+        FROM grants
+        WHERE embedding IS NOT NULL
+        ORDER BY embedding <=> %(v)s::vector
+        LIMIT %(limit)s
+        """,
+        {"v": _vector(embedding), "limit": limit},
+    ).fetchall()
+    return {slug: float(similarity) for slug, similarity in rows}
+
+
+def grants_without_embedding(conn: psycopg.Connection) -> list[dict[str, object]]:
+    """Grants that still need an embedding, with the fields their text is built from."""
+    missing = {
+        row[0]
+        for row in conn.execute("SELECT slug FROM grants WHERE embedding IS NULL").fetchall()
+    }
+    return [g for g in matching_grants(conn) if g["id"] in missing]
+
+
+def set_embedding(conn: psycopg.Connection, slug: str, embedding: list[float]) -> None:
+    """Store a grant's embedding."""
+    conn.execute(
+        "UPDATE grants SET embedding = %s::vector WHERE slug = %s", (_vector(embedding), slug)
+    )

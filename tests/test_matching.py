@@ -3,7 +3,7 @@
 from datetime import date
 
 from app.grants import load_grants
-from app.rules import rank_grants
+from app.rules import rank_grants, search_results
 
 TODAY = date(2026, 11, 1)
 
@@ -94,3 +94,30 @@ def test_match_reason_names_shared_focus_and_needs() -> None:
     castle = next(r for r in results.matches if r.slug == "castle-general")
     assert "youth education" in castle.reason
     assert "programs" in castle.reason
+
+
+def test_more_similar_grant_ranks_first_when_scores_tie() -> None:
+    grants = [g for g in load_grants() if g["id"] in ("castle-general", "strong-foundation")]
+    similarity = {"castle-general": 0.2, "strong-foundation": 0.6}
+
+    results = rank_grants(OAHU_YOUTH, grants, TODAY, similarity)
+
+    assert _slugs(results.matches) == ["strong-foundation", "castle-general"]
+    assert results.matches[0].similarity == 0.6
+
+
+def test_results_show_when_each_listing_was_retrieved() -> None:
+    results = rank_grants(OAHU_YOUTH, load_grants(), TODAY)
+
+    assert all(r.retrieved_on == "2026-11-23" for r in results.matches)
+
+
+def test_search_results_flag_closed_grants_closest_first() -> None:
+    grants = load_grants()
+    similarity = {"kauai-cultural-fy2027": 0.3, "castle-general": 0.5}
+
+    results = search_results(grants, similarity, TODAY)
+
+    assert [r.slug for r in results] == ["castle-general", "kauai-cultural-fy2027"]
+    assert results[0].to_check == ()
+    assert results[1].to_check == ("The deadline has passed.",)

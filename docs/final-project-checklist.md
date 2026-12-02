@@ -158,7 +158,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [x] Pydantic models validate structured data (profile fields, matches, tracker updates)
 - [x] Pydantic AI implements the LLM agent
 - [x] Linked records in PostgreSQL on Neon
-- [ ] pgvector stores grant embeddings in the same database
+- [x] pgvector stores grant embeddings in the same database
 - [ ] Pydantic Evals runs the eval cases
 - [x] Logfire traces agent calls (local runs confirmed in Live; Cloud Run still needs LOGFIRE_TOKEN in Secret Manager)
 - [x] uv manages dependencies; `uv.lock` committed
@@ -177,8 +177,11 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [x] User can return to their saved result (private tracker link `/t/{token}`)
 
 ### Semantic feature (10 pts)
-- [ ] Embed each grant listing and store it in a pgvector column
-- [ ] A feature the user can try: semantic search ("describe what you need") over grants, or "similar grants" from a saved grant
+- [x] Embed each grant listing and store it in a pgvector column
+- [x] A feature the user can try: semantic search ("describe what you need") over grants, or "similar grants" from a saved grant
+- [x] Instructor feedback: pgvector pulls the 10 nearest grants before the rules score them
+- [x] Instructor feedback: each listing stores `retrieved_on`, shown next to the deadline
+- [x] Run the new migration on Neon, then `uv run python -m db.embed_grants` once
 
 ### Evaluation (10 pts)
 - [ ] Versioned Pydantic Evals set with at least 15 cases (input + expected result); the 8 proposal cases count

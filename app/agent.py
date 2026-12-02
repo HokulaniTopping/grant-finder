@@ -1,16 +1,21 @@
-"""AI logic: turn a plain-language nonprofit description into structured fields.
+"""AI logic: extract structured fields from a description, and embed text for search.
 
 The model only extracts fields and quotes the words each one came from. Rules in
 app/rules.py decide what happens next: a field whose quote is not in the
 description is dropped, and missing required fields become follow-up questions.
+Embeddings place grants and profiles by meaning, so the database can find the
+grants nearest to a profile before the rules check them.
 """
 
 import os
+from collections.abc import Awaitable, Callable
 from functools import cache
 from typing import Literal, get_args
 
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
+from pydantic_ai.embeddings import Embedder
+from pydantic_ai.embeddings.openai import OpenAIEmbeddingModel
 from pydantic_ai.models import Model
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai import OpenAIProvider
@@ -18,6 +23,10 @@ from pydantic_ai.providers.openai import OpenAIProvider
 from app.rules import follow_up_questions, quote_in_text
 
 DEFAULT_MODEL = "claude-haiku-5.5"
+DEFAULT_EMBEDDING_MODEL = "text-embedding-3-small"
+EMBEDDING_DIMENSIONS = 1536  # matches grants.embedding vector(1536)
+
+EmbedQuery = Callable[[str], Awaitable[list[float]]]
 
 Island = Literal[
     "oahu", "maui", "hawaii", "kauai", "molokai", "lanai", "niihau", "kahoolawe"
@@ -89,12 +98,60 @@ profile_agent = Agent(output_type=ProfileFields, instructions=INSTRUCTIONS, name
 
 
 @cache
-def gateway_model() -> Model:
-    """The chat model behind the course LLM gateway, configured from the environment."""
-    provider = OpenAIProvider(
+def _gateway() -> OpenAIProvider:
+    return OpenAIProvider(
         base_url=os.environ["LLM_GATEWAY_URL"], api_key=os.environ["OPENAI_API_KEY"]
     )
-    return OpenAIChatModel(os.environ.get("LLM_MODEL", DEFAULT_MODEL), provider=provider)
+
+
+@cache
+def gateway_model() -> Model:
+    """The chat model behind the course LLM gateway, configured from the environment."""
+    return OpenAIChatModel(os.environ.get("LLM_MODEL", DEFAULT_MODEL), provider=_gateway())
+
+
+@cache
+def gateway_embedder() -> Embedder:
+    """The embedding model behind the course LLM gateway."""
+    name = os.environ.get("EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL)
+    return Embedder(OpenAIEmbeddingModel(name, provider=_gateway()))
+
+
+async def embed_query(text: str) -> list[float]:
+    """Embed a profile or search text through the gateway."""
+    result = await gateway_embedder().embed_query(text)
+    return list(result.embeddings[0])
+
+
+def query_embedder() -> EmbedQuery:
+    """FastAPI dependency for the embedding function; tests swap in a fake."""
+    return embed_query
+
+
+def _joined(values: object) -> str:
+    return ", ".join(str(v) for v in values) if isinstance(values, list) else ""
+
+
+def grant_text(grant: dict[str, object]) -> str:
+    """The text a grant is embedded from: what it funds and who may apply."""
+    return "\n".join(
+        [
+            f"{grant['name']} from {grant['funder']}.",
+            f"Funds: {_joined(grant.get('focus_areas'))}.",
+            f"Pays for: {_joined(grant.get('uses'))}.",
+            f"Who may apply: {grant['eligibility_sentence']}",
+        ]
+    )
+
+
+def profile_text(description: str | None, fields: dict[str, object]) -> str:
+    """The text a profile is searched by: its own words, plus the confirmed fields."""
+    parts = [description or ""]
+    for label, key in (("Focus", "focus"), ("Needs", "needs"), ("Serves", "population")):
+        value = _joined(fields.get(key)) if key != "population" else fields.get(key)
+        if value:
+            parts.append(f"{label}: {value}.")
+    return " ".join(p for p in parts if p).strip()
 
 
 def keep_supported(description: str, fields: ProfileFields) -> ProfileFields:

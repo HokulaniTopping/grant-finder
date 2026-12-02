@@ -96,6 +96,13 @@
     <div id="closed"></div>
   </section>
 
+  <section id="search">
+    <h2>Search grants by what you need</h2>
+    <p class="meta">Describe it in your own words. This finds grants close in meaning, even when the words differ. It does not check eligibility; use the steps above for that.</p>
+    <div class="link-box"><input id="search-q" maxlength="500" placeholder="e.g. helping kupuna stay healthy at home"><button id="search-btn" type="button">Search</button></div>
+    <div id="search-results"></div>
+  </section>
+
   <section id="tracker" class="hidden">
     <h2>Your tracker</h2>
     <p class="meta">Bookmark this private link to come back to your tracker. Anyone with the link can see and edit it.</p>
@@ -182,7 +189,8 @@ function readFields() {
 }
 
 function deadlineText(g) {
-  return g.deadline ? `Deadline ${g.deadline}` : `Deadline not listed${g.deadline_note ? `: ${g.deadline_note}` : ""}`;
+  const deadline = g.deadline ? `Deadline ${g.deadline}` : `Deadline not listed${g.deadline_note ? `: ${g.deadline_note}` : ""}`;
+  return g.retrieved_on ? `${deadline} · listing checked ${g.retrieved_on}` : deadline;
 }
 
 function source(g) {
@@ -265,7 +273,8 @@ function renderTracker(rows) {
     el("tbody", {}, ...rows.map((g) => el("tr", {},
       el("td", {}, el("a", { href: g.source_url, target: "_blank", rel: "noopener" }, g.name),
         el("div", { className: "meta" }, `${g.funder} · ${g.amount}`)),
-      el("td", {}, g.deadline || "Not listed"),
+      el("td", {}, g.deadline || "Not listed",
+        g.retrieved_on ? el("div", { className: "meta" }, `checked ${g.retrieved_on}`) : null),
       el("td", {}, statusSelect(g)))))));
 }
 
@@ -291,7 +300,8 @@ $("read-btn").onclick = () => busy($("read-btn"), async () => {
 $("match-btn").onclick = () => busy($("match-btn"), async () => {
   show("confirm-msg");
   try {
-    const results = await api("POST", "/api/matches", readFields());
+    const results = await api("POST", "/api/matches",
+      { ...readFields(), description: $("org-profile").value.trim() || null });
     show("questions", ...results.follow_up_questions.map((q) => el("div", { className: "note" }, q)));
     if (results.follow_up_questions.length) { $("results").classList.add("hidden"); return; }
     renderResults(results);
@@ -300,6 +310,32 @@ $("match-btn").onclick = () => busy($("match-btn"), async () => {
     show("confirm-msg", el("div", { className: "error" }, err.message));
   }
 });
+
+function searchCard(g) {
+  const save = el("button", { type: "button", className: "secondary" }, "Save to tracker");
+  save.onclick = () => busy(save, () => saveGrant(g.slug, save));
+  return el("div", { className: "grant" },
+    el("h3", {}, g.name),
+    el("div", { className: "meta" }, `${g.amount} · ${deadlineText(g)} · ${Math.round(g.similarity * 100)}% similar`),
+    source(g),
+    g.to_check.length ? el("div", { className: "note" }, g.to_check.join(" ")) : null,
+    el("p", {}, save));
+}
+
+$("search-btn").onclick = () => busy($("search-btn"), async () => {
+  show("search-results");
+  const q = $("search-q").value.trim();
+  if (!q) return;
+  try {
+    const found = await api("GET", `/api/search?q=${encodeURIComponent(q)}`);
+    show("search-results", found.length
+      ? el("div", {}, ...found.map(searchCard))
+      : el("p", {}, "No grants found. Try describing it another way."));
+  } catch (err) {
+    show("search-results", el("div", { className: "error" }, err.message));
+  }
+});
+$("search-q").onkeydown = (e) => { if (e.key === "Enter") $("search-btn").click(); };
 
 $("copy-btn").onclick = () => navigator.clipboard.writeText($("private-link").value);
 

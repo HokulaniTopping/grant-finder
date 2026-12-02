@@ -14,6 +14,11 @@ def test_every_listing_has_required_text_fields() -> None:
         assert str(grant["source_url"]).startswith("https://")
 
 
+def test_every_listing_has_a_retrieved_on_date() -> None:
+    for grant in load_grants():
+        date.fromisoformat(str(grant["retrieved_on"]))
+
+
 def test_listing_ids_are_unique() -> None:
     ids = [grant["id"] for grant in load_grants()]
     assert len(ids) == len(set(ids))
