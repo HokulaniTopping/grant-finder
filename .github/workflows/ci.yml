@@ -3,6 +3,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:  # "Run workflow" button, used for the first deploy
 
 jobs:
   checks:
@@ -28,3 +29,44 @@ jobs:
 
       - name: Run pytest
         run: uv run pytest -q
+
+  # Redeploys to Cloud Run after the checks pass on the default branch: on every
+  # push (a merged PR) or a manual run. Skipped until the GCP_* repository
+  # variables exist; see docs/DEPLOY.md.
+  deploy:
+    needs: checks
+    if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+      && github.ref_name == github.event.repository.default_branch
+      && vars.GCP_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write  # lets GitHub prove who it is to Google; no stored key
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Sign in to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Build and deploy to Cloud Run
+        run: |
+          gcloud run deploy grant-finder \
+            --project "${{ vars.GCP_PROJECT_ID }}" \
+            --region "${{ vars.GCP_REGION }}" \
+            --source . \
+            --service-account "${{ vars.GCP_RUN_SERVICE_ACCOUNT }}" \
+            --max-instances 2 \
+            --set-secrets "DATABASE_URL=grant-finder-database-url:latest,OPENAI_API_KEY=grant-finder-openai-api-key:latest,LLM_GATEWAY_URL=grant-finder-llm-gateway-url:latest,LOGFIRE_TOKEN=grant-finder-logfire-token:latest" \
+            --quiet

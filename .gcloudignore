@@ -1,0 +1,14 @@
+# Files never uploaded to Cloud Build by `gcloud run deploy --source .`
+# Secrets: passed in from Secret Manager at run time.
+.env
+.env.*
+
+.venv
+.git
+.github
+__pycache__/
+*.pyc
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.qodo
