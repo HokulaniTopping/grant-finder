@@ -62,6 +62,7 @@ def test_saved_grant_appears_on_tracker_with_its_source(client: TestClient) -> N
     assert [g["slug"] for g in tracker] == ["castle-general"]
     assert tracker[0]["status"] == "interested"
     assert tracker[0]["source_url"].startswith("https://")
+    assert tracker[0]["retrieved_on"] == "2026-11-23"
 
 
 def test_saving_the_same_grant_twice_keeps_one_entry(client: TestClient) -> None:

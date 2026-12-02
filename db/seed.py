@@ -122,8 +122,8 @@ with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
     for g in grants:
         new = conn.execute(
             "INSERT INTO grants (slug, name, funder, source_url, eligibility_sentence, "
-            "amount_text, deadline, deadline_note, verified) "
-            "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id",
+            "amount_text, deadline, deadline_note, retrieved_on, verified) "
+            "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id",
             (
                 g["id"],
                 g["name"],
@@ -133,6 +133,7 @@ with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
                 g["amount"],
                 g["deadline"],
                 g["deadline_note"],
+                g["retrieved_on"],
                 g["verified"],
             ),
         ).fetchone()
