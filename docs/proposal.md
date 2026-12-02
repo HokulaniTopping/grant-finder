@@ -66,14 +66,16 @@ The user starts in the profile form, confirms the extracted fields, reviews matc
 ## Workflow summary
 
 1. User enters a plain-language description of their organization.
-2. The app extracts structured fields like org type, island, focus area, budget, and needs.
-3. The app matches those fields against public grant listings.
-4. The app ranks the most relevant grants and shows why they match.
-5. The user can save grant opportunities and track progress toward applying.
+2. The app extracts structured fields like org type, island, focus area, budget, and needs, and shows the words each one came from. Fields with no supporting words are dropped.
+3. The user corrects or confirms the fields. If org type, island, or budget is missing, the app asks for it before matching.
+4. The app finds the grants nearest in meaning to the profile (pgvector), then applies the eligibility rules: island, org type, and deadline.
+5. The app ranks eligible grants and shows why each fits, with the exact eligibility sentence and a link to its source. Ineligible and closed grants are listed separately with the reason.
+6. The user saves grants to a tracker, updates their status, and comes back later through a private link.
+7. The user can also search all grants by describing a need in their own words.
 
 ## Data source
 
-The grant listings come from public grant opportunities, such as foundation pages, county and state funding pages, PDFs, and Grants.gov. The organization profile is user-entered and synthetic for testing.
+The grant listings come from public grant opportunities, such as foundation pages, county and state funding pages, PDFs, and Grants.gov. Each listing's eligibility sentence is copied word for word from its source page, and `retrieved_on` records when the page was read. The listings live in `data/grants.json` and are loaded into Neon by `db/seed.py`. The organization profiles used for testing and evaluation are synthetic.
 
 ## Saved records
 
@@ -126,6 +128,16 @@ PostgreSQL on Neon, raw SQL, created through dbmate migrations.
 
 **Stale listings.** Each grant stores `retrieved_on`, the date it was last read from its source page. The app shows it next to the deadline ("listing checked 2026-11-23") on matches, search results, and the tracker, so users know when to double-check the source. Update it whenever a listing is re-verified.
 
+## How matching works (decision)
+
+Matching is **a mix, with rules deciding**:
+
+- **The model** reads the description and fills in structured fields, quoting the words each field came from (`app/agent.py`). A field whose quote is not in the description is dropped (`quote_in_text` in `app/rules.py`), so the app never keeps a guess.
+- **Embeddings** pick the 10 grants nearest in meaning to the profile (`app/search.py`).
+- **Plain rules** decide eligibility and ranking (`rank_grants` in `app/rules.py`): island, org type, and deadline rules, then a score for shared focus areas and needs. Each reason the user sees comes from a rule, next to the eligibility sentence it is based on.
+
+Why: eligibility has to be explainable and the same every time, and the rules can be tested without a model. The model does the part rules can't: reading free text. The evals in `docs/EVALUATIONS.md` measure that part.
+
 ## Up to three core features
 
 1. Turn a plain-language nonprofit profile into structured fields.
@@ -135,11 +147,16 @@ PostgreSQL on Neon, raw SQL, created through dbmate migrations.
 ## Acceptance criteria
 
 1. Given a nonprofit profile for a 501(c)(3) youth education nonprofit on O'ahu, when the user enters a description, then the app extracts the organization type, island, focus area, and budget correctly.
+   - Tested by: eval case `p1-oahu-youth-coding` in [`evals/dataset.py`](../evals/dataset.py) (real model, 3 of 3 runs pass; see [`docs/EVALUATIONS.md`](EVALUATIONS.md)), and `test_ac1_sample_profile_fields_are_kept` in [`tests/test_agent.py`](../tests/test_agent.py) (the extraction pipeline with a fake model).
 2. Given that same nonprofit profile, when the user requests matches, then the app shows the relevant grants first and filters out ineligible matches with a reason.
+   - Tested by: `test_ac2_relevant_grants_first_and_other_islands_excluded_with_reason` in [`tests/test_matching.py`](../tests/test_matching.py), and `test_matches_show_seeded_grants_with_sources` in [`tests/test_search.py`](../tests/test_search.py) (through the API and the database).
 3. Given a profile with no island or location, when the user runs the matching flow, then the app asks for location before matching instead of guessing.
+   - Tested by: `test_ac3_no_island_asks_for_location_and_does_not_match` in [`tests/test_matching.py`](../tests/test_matching.py), `test_matches_ask_for_island_before_matching` in [`tests/test_search.py`](../tests/test_search.py), and eval case `p6-no-location`.
+
+**Failure case:** an invalid tracker edit shows an error and the saved record keeps its values. Tested by `test_invalid_status_edit_shows_error_and_keeps_saved_value` in [`tests/test_tracker.py`](../tests/test_tracker.py).
 
 ## Open questions
 
 - Confirm which grant sources matter most to nonprofit staff in Hawaii.
 - Interview one nonprofit staff member to verify the real grant-search workflow.
-- Decide whether matching should be rule-based, AI-assisted, or a mix of both.
+- ~~Decide whether matching should be rule-based, AI-assisted, or a mix of both.~~ Decided: a mix, with rules deciding (see "How matching works").
