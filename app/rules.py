@@ -161,7 +161,7 @@ def org_type_eligibility(profile: dict[str, object], grant: dict[str, object]) -
 
 
 # Fields the app must have before matching, in the order it asks for them.
-_REQUIRED_FIELDS = (
+REQUIRED_FIELDS = (
     ("org_type", "What type of organization are you, such as a 501(c)(3) or fiscally sponsored?"),
     ("island", "Which island is your organization on?"),
     ("budget", "What is your organization's annual budget, roughly?"),
@@ -175,7 +175,7 @@ def follow_up_questions(profile: dict[str, object]) -> list[str]:
     of an island counts as the island, as in `requires_location`.
     """
     questions = []
-    for field, question in _REQUIRED_FIELDS:
+    for field, question in REQUIRED_FIELDS:
         if field == "island":
             if requires_location(profile):
                 questions.append(question)
