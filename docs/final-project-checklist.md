@@ -212,7 +212,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [x] Update `AGENTS.md` and `docs/proposal.md` to describe the app as built
 - [ ] README links to the live app and the recorded demo (README has placeholders for both)
 - [x] README diagram: browser → FastAPI on Cloud Run → agent → Neon (Postgres + pgvector) → model API and Logfire
-- [ ] Repository is public, or both instructors and both TAs are collaborators
+- [x] Repository is public, or both instructors and both TAs are collaborators (public)
 
 ### Presentation (30 pts)
 - [ ] Sign up for a presentation slot

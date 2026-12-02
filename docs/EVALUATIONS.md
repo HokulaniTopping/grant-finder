@@ -13,7 +13,8 @@ whether the rules then produce the right matches from what was extracted.
 ```bash
 uv run python -m evals.run --label baseline --model claude-haiku-5.5
 uv run python -m evals.run --label gemini-flash --model gemini-3.5-flash
-uv run python -m evals.chart baseline gemini-flash
+uv run python -m evals.run --label baseline-orgtype-prompt --model claude-haiku-5.5   # after the prompt fix
+uv run python -m evals.chart baseline baseline-orgtype-prompt gemini-flash
 uv run python -m evals.review make       # then fill in my_verdict
 uv run python -m evals.review compare
 ```
@@ -23,6 +24,7 @@ uv run python -m evals.review compare
 | `evals/dataset.py` | the cases, the task, and the evaluators (dataset `v1`) |
 | `evals/run.py` | runs the set through Pydantic Evals and saves results |
 | `evals/results/baseline.json`, `gemini-flash.json` | every run: input, output, each check and its reason |
+| `evals/results/baseline-orgtype-prompt.json` | the follow-up run: baseline model with the org type prompt fix |
 | `evals/results/*-rerun.json` | the same two configurations run again, to measure judge noise |
 | `evals/human_review.csv` | my pass/fail labels next to the judge's |
 | `evals/results/judge_agreement.json` | agreement between me and the judge |
@@ -115,6 +117,41 @@ judge in 1 of 3 runs while passing every deterministic check. Some of that is th
 extraction changing between runs, and some is the judge being stricter on one
 run than another, which is why the judge is compared with my own labels below.
 
+## Follow-up: fix the prompt instead of the model
+
+The h5 failure suggested a cheaper fix than switching models: the instructions only
+gave 501(c)(3) and fiscally sponsored as examples. I added one rule to the
+instructions in `app/agent.py`:
+
+```
+- org_type: the organization's legal type, using one of these when it fits:
+  "501(c)(3)", "fiscally sponsored", "nonprofit", or "public school". A school run by
+  the state or a district is a "public school"; "501c3" is "501(c)(3)"; a group with a
+  fiscal sponsor is "fiscally sponsored".
+```
+
+Then I reran the same 16 cases × 3 with the baseline model and judge.
+
+| Check | Baseline | Baseline + prompt fix | gemini-3.5-flash |
+|---|---|---|---|
+| Island + org type exact | 45/48 | **48/48** | 48/48 |
+| Budget within 10% | 48/48 | 48/48 | 48/48 |
+| Asks only what's missing | 45/48 | **48/48** | 48/48 |
+| Eligibility correct | 36/39 | **39/39** | 39/39 |
+| Focus found (average share) | 0.97 | 0.92 | 1.00 |
+| LLM judge: faithful fields | 38/48 | 42/48 | 45/48 |
+
+- **The public school case now passes in all 3 runs** (`org_type: "public school"`), and
+  the user sees the Castle grant. On every deterministic check, the cheaper model with a
+  clearer prompt now matches Gemini Flash. The app keeps the prompt fix and the baseline
+  model.
+- **Fixing one case moved another.** h3 (reef cleanups, no budget) now leaves the focus
+  empty in 3 of 3 runs, up from 1 of 3, which is the whole drop in focus score. It doesn't
+  change eligibility, because focus only affects ranking, but it is the reason every case
+  is rerun after any prompt change.
+- **The judge's 42/48 is the same as the baseline's own rerun (42/48)**, so the judge
+  doesn't show a real difference here. The deterministic checks do.
+
 ## Judge vs. my judgments
 
 `evals/human_review.csv` lists the 16 baseline cases (first run of each) with the
@@ -165,8 +202,8 @@ stable signal.
   every deterministic check, and the judge preferred it (94% vs 79%). Before switching the
   app's default, I'd add cases for other organization types the prompt doesn't mention
   (churches, schools, clubs) and check cost and speed.
-- **A cheaper fix to try first:** add "public school" to the org type examples in the
-  instructions, and rerun the baseline to see whether h5 passes without changing models.
+- **Try the cheap fix first.** One sentence in the instructions fixed the public school
+  case with the same model, matching what switching models did on the deterministic checks.
 - **The judge needs the app's vocabulary.** It marked "youth education" for a soccer
   league as a guess because it doesn't know the app has only ten focus areas. A rubric
   that lists the allowed areas would separate real guesses from vocabulary limits.
