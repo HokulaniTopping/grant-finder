@@ -1,0 +1,24 @@
+{
+  "labeled": 16,
+  "agreement": 0.875,
+  "me_pass_judge_pass": 11,
+  "me_pass_judge_fail": 1,
+  "me_fail_judge_pass": 1,
+  "me_fail_judge_fail": 3,
+  "disagreements": [
+    {
+      "case": "p1-oahu-youth-coding",
+      "me": "pass",
+      "judge": "fail",
+      "my_note": "",
+      "judge_reason": "All filled fields (org_type, island, location, population, budget, focus, needs) are directly stated or clearly implied by the input. However, the 'needs' field lists 'programs, equipment, events' which is a bit generic—'equipment' covers laptops and 'programs' covers summer program, but 'events' is not mentioned or implied in the input, making this a minor fabrication. Otherwise, no stated details (501(c)(3), O'ahu, Waianae, 60 middle schoolers, $350k budget, coding/Hawaiian culture focus, laptops/summer program needs) are omitted."
+    },
+    {
+      "case": "p7-only-match-closed",
+      "me": "fail",
+      "judge": "pass",
+      "my_note": "Once again they need MONEY for their spring event",
+      "judge_reason": "All filled fields (org_type=nonprofit, island=kauai, population=keiki, budget=25000, focus=Hawaiian culture/youth education, needs=events) are directly stated or clearly implied by the input (hālau teaching hula/Hawaiian culture to keiki on Kauaʻi, $25,000 budget, money needed for spring hōʻike event). No stated details about org type, island, budget, focus, or needs were omitted, and no unsupported guesses were made (name and location are null, correctly left unfilled)."
+    }
+  ]
+}

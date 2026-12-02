@@ -1,0 +1,2952 @@
+{
+  "label": "gemini-flash",
+  "dataset_version": "v1",
+  "extraction_model": "gemini-3.5-flash",
+  "judge_model": "claude-sonnet-5",
+  "eval_date": "2026-11-20",
+  "repeat": 3,
+  "ran_at": "2026-12-02T21:33:07+00:00",
+  "cases": [
+    {
+      "name": "p1-oahu-youth-coding",
+      "run": "p1-oahu-youth-coding [1/3]",
+      "input": "We're a 501(c)(3) on O'ahu with 4 staff. We run after-school coding and Hawaiian culture programs for about 60 middle schoolers in Waianae. Annual budget is around $350k. We want money for laptops and a summer program next year.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "oahu",
+          "location": "Waianae",
+          "population": "about 60 middle schoolers",
+          "budget": 350000,
+          "focus": [
+            "youth education",
+            "STEM",
+            "Hawaiian culture"
+          ],
+          "needs": [
+            "equipment",
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "dhhl-rfp-27-002",
+          "castle-general",
+          "strong-foundation",
+          "dhhl-rfp-27-005",
+          "kosasa-cbes",
+          "kaiser-hawaii-community"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='oahu' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=350000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type, island, location, population, budget, focus, needs) are directly stated or clearly implied by the input: 501(c)(3) on O'ahu, Waianae location, ~60 middle schoolers, $350k budget, coding/Hawaiian culture focus, and needs for laptops (equipment) and summer program (programs). No stated detail about org type, island, budget, focus, or needs is missing. 'name' is correctly left null since no org name was given."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['Hawaiian culture', 'STEM', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p1-oahu-youth-coding",
+      "run": "p1-oahu-youth-coding [2/3]",
+      "input": "We're a 501(c)(3) on O'ahu with 4 staff. We run after-school coding and Hawaiian culture programs for about 60 middle schoolers in Waianae. Annual budget is around $350k. We want money for laptops and a summer program next year.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "oahu",
+          "location": "Waianae",
+          "population": "about 60 middle schoolers in Waianae",
+          "budget": 350000,
+          "focus": [
+            "youth education",
+            "STEM",
+            "Hawaiian culture"
+          ],
+          "needs": [
+            "equipment",
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "dhhl-rfp-27-002",
+          "castle-general",
+          "strong-foundation",
+          "dhhl-rfp-27-005",
+          "kosasa-cbes",
+          "kaiser-hawaii-community"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='oahu' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=350000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type, island, location, population, budget, focus, needs) are directly stated or clearly implied by the input: 501(c)(3), O'ahu, Waianae, ~60 middle schoolers, $350k budget, coding/Hawaiian culture focus, and laptops/summer program needs. No stated information is omitted, and no unsupported guesses were made."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['Hawaiian culture', 'STEM', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p1-oahu-youth-coding",
+      "run": "p1-oahu-youth-coding [3/3]",
+      "input": "We're a 501(c)(3) on O'ahu with 4 staff. We run after-school coding and Hawaiian culture programs for about 60 middle schoolers in Waianae. Annual budget is around $350k. We want money for laptops and a summer program next year.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "oahu",
+          "location": "Waianae",
+          "population": "about 60 middle schoolers in Waianae",
+          "budget": 350000,
+          "focus": [
+            "youth education",
+            "STEM",
+            "Hawaiian culture"
+          ],
+          "needs": [
+            "equipment",
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "dhhl-rfp-27-002",
+          "castle-general",
+          "strong-foundation",
+          "dhhl-rfp-27-005",
+          "kosasa-cbes",
+          "kaiser-hawaii-community"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='oahu' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=350000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type, island, location, population, budget, focus, needs) are directly stated or clearly implied by the input: 501(c)(3), O'ahu, Waianae, ~60 middle schoolers, $350k budget, coding/Hawaiian culture focus (STEM/education), and needs for equipment (laptops) and programs (summer program). No stated detail (org type, island, budget, focus, needs) is omitted, and no field appears fabricated beyond what's implied."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['Hawaiian culture', 'STEM', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p2-hilo-food-bank",
+      "run": "p2-hilo-food-bank [1/3]",
+      "input": "We're a 501(c)(3) food bank on Hawaiʻi Island serving families in Hilo and Puna. Our annual budget is about $1.2 million. We need help with operating costs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "hawaii",
+          "location": "Hilo and Puna",
+          "population": "families in Hilo and Puna",
+          "budget": 1200000,
+          "focus": [
+            "food security"
+          ],
+          "needs": [
+            "operating"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "dhhl-rfp-27-005",
+          "dhhl-rfp-27-002",
+          "kosasa-cbes",
+          "castle-general",
+          "kaiser-hawaii-community",
+          "strong-foundation"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='hawaii' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=1200000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type, island, location, population, budget, focus, needs) are directly stated in the input, and no mentioned details (501(c)(3) status, Hawaiʻi Island, Hilo/Puna, $1.2M budget, food bank focus, operating costs need) are omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['food security']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p2-hilo-food-bank",
+      "run": "p2-hilo-food-bank [2/3]",
+      "input": "We're a 501(c)(3) food bank on Hawaiʻi Island serving families in Hilo and Puna. Our annual budget is about $1.2 million. We need help with operating costs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "hawaii",
+          "location": "Hilo and Puna",
+          "population": "families in Hilo and Puna",
+          "budget": 1200000,
+          "focus": [
+            "food security"
+          ],
+          "needs": [
+            "operating"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "dhhl-rfp-27-005",
+          "dhhl-rfp-27-002",
+          "kosasa-cbes",
+          "castle-general",
+          "kaiser-hawaii-community",
+          "strong-foundation"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='hawaii' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=1200000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type, island, location, population, budget, focus, needs) are directly stated in or clearly implied by the description, and nothing stated about org type, island, budget, focus, or funding needs is omitted. 'name' is correctly left null since no org name was given."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['food security']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p2-hilo-food-bank",
+      "run": "p2-hilo-food-bank [3/3]",
+      "input": "We're a 501(c)(3) food bank on Hawaiʻi Island serving families in Hilo and Puna. Our annual budget is about $1.2 million. We need help with operating costs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "hawaii",
+          "location": "Hilo and Puna",
+          "population": "families in Hilo and Puna",
+          "budget": 1200000,
+          "focus": [
+            "food security"
+          ],
+          "needs": [
+            "operating"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "dhhl-rfp-27-005",
+          "dhhl-rfp-27-002",
+          "kosasa-cbes",
+          "castle-general",
+          "kaiser-hawaii-community",
+          "strong-foundation"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='hawaii' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=1200000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type, island, location, population, budget, focus, needs) are directly stated or clearly implied by the input, with no unsupported guesses (name is correctly left null). No stated detail about org type, island, budget, focus, or needs was omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['food security']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p3-lahaina-fiscally-sponsored",
+      "run": "p3-lahaina-fiscally-sponsored [1/3]",
+      "input": "We're a fiscally sponsored community group in Lahaina, Maui, helping families recover after the 2023 fires. We are not a 501(c)(3) ourselves. Our budget this year is around $80,000 for recovery programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "fiscally sponsored",
+          "island": "maui",
+          "location": "Lahaina",
+          "population": "families",
+          "budget": 80000,
+          "focus": [
+            "disaster recovery"
+          ],
+          "needs": [
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "ola-maui-nui",
+          "kosasa-cbes",
+          "kaiser-hawaii-community",
+          "strong-foundation"
+        ],
+        "excluded": [
+          "dhhl-rfp-27-002",
+          "dhhl-rfp-27-005",
+          "kauai-cultural-fy2027",
+          "castle-general"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='maui' org_type='fiscally sponsored'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=80000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type, island, location, budget, focus) are directly stated or clearly implied by the input. 'population: families' is reasonably implied by 'helping families recover'. 'needs: programs' is a bit vague/generic but loosely implied by 'recovery programs'. No stated details about org type, island, budget, or focus are omitted - all are captured."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['disaster recovery']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p3-lahaina-fiscally-sponsored",
+      "run": "p3-lahaina-fiscally-sponsored [2/3]",
+      "input": "We're a fiscally sponsored community group in Lahaina, Maui, helping families recover after the 2023 fires. We are not a 501(c)(3) ourselves. Our budget this year is around $80,000 for recovery programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "fiscally sponsored",
+          "island": "maui",
+          "location": "Lahaina",
+          "population": "families recover after the 2023 fires",
+          "budget": 80000,
+          "focus": [
+            "disaster recovery"
+          ],
+          "needs": [
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "ola-maui-nui",
+          "kosasa-cbes",
+          "kaiser-hawaii-community",
+          "strong-foundation"
+        ],
+        "excluded": [
+          "dhhl-rfp-27-002",
+          "dhhl-rfp-27-005",
+          "kauai-cultural-fy2027",
+          "castle-general"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='maui' org_type='fiscally sponsored'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=80000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All fields (org_type, island, location, population, budget, focus) are directly stated or clearly implied by the input, with no unsupported guesses, and no stated details about org type, island, budget, or focus are omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['disaster recovery']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p3-lahaina-fiscally-sponsored",
+      "run": "p3-lahaina-fiscally-sponsored [3/3]",
+      "input": "We're a fiscally sponsored community group in Lahaina, Maui, helping families recover after the 2023 fires. We are not a 501(c)(3) ourselves. Our budget this year is around $80,000 for recovery programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "fiscally sponsored",
+          "island": "maui",
+          "location": "Lahaina",
+          "population": "families",
+          "budget": 80000,
+          "focus": [
+            "disaster recovery"
+          ],
+          "needs": [
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "ola-maui-nui",
+          "kosasa-cbes",
+          "kaiser-hawaii-community",
+          "strong-foundation"
+        ],
+        "excluded": [
+          "dhhl-rfp-27-002",
+          "dhhl-rfp-27-005",
+          "kauai-cultural-fy2027",
+          "castle-general"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='maui' org_type='fiscally sponsored'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=80000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type: fiscally sponsored, island: maui, location: Lahaina, budget: 80000, focus: disaster recovery) are directly stated in the input. 'population: families' is a minor stretch but reasonably implied since the group helps 'families' recover. 'needs: programs' is vague but reflects 'recovery programs' mentioned. No stated information about org type, island, budget, or focus is omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['disaster recovery']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p4-kauai-watershed",
+      "run": "p4-kauai-watershed [1/3]",
+      "input": "We're a 501(c)(3) on Kauaʻi restoring Hanalei streams and native forest with volunteers. Annual budget is $180k, and we need money for restoration programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "kauai",
+          "location": "Hanalei",
+          "population": null,
+          "budget": 180000,
+          "focus": [
+            "environment",
+            "conservation"
+          ],
+          "needs": [
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "kosasa-cbes",
+          "castle-general",
+          "dhhl-rfp-27-002",
+          "kaiser-hawaii-community",
+          "strong-foundation",
+          "dhhl-rfp-27-005"
+        ],
+        "excluded": [
+          "ola-maui-nui"
+        ],
+        "closed": [
+          "kauai-cultural-fy2027"
+        ]
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='kauai' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=180000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type, island, location, budget, focus, needs) are directly stated or clearly implied by the input: 501(c)(3) status, Kaua'i island, Hanalei location, $180k budget, environment/conservation focus (restoring streams and native forest), and funding needs for programs. No fields guess information not present, and nothing stated in the input about org type, island, budget, focus, or needs is omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['conservation', 'environment']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p4-kauai-watershed",
+      "run": "p4-kauai-watershed [2/3]",
+      "input": "We're a 501(c)(3) on Kauaʻi restoring Hanalei streams and native forest with volunteers. Annual budget is $180k, and we need money for restoration programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "kauai",
+          "location": "Hanalei",
+          "population": null,
+          "budget": 180000,
+          "focus": [
+            "environment",
+            "conservation"
+          ],
+          "needs": [
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "kosasa-cbes",
+          "castle-general",
+          "dhhl-rfp-27-002",
+          "kaiser-hawaii-community",
+          "strong-foundation",
+          "dhhl-rfp-27-005"
+        ],
+        "excluded": [
+          "ola-maui-nui"
+        ],
+        "closed": [
+          "kauai-cultural-fy2027"
+        ]
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='kauai' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=180000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "Fields align with input: org_type 501(c)(3), island Kauai, location Hanalei, budget 180000, focus environment/conservation (stream & forest restoration), needs programs (restoration programs funding). No unsupported guesses, and no stated info is omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['conservation', 'environment']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p4-kauai-watershed",
+      "run": "p4-kauai-watershed [3/3]",
+      "input": "We're a 501(c)(3) on Kauaʻi restoring Hanalei streams and native forest with volunteers. Annual budget is $180k, and we need money for restoration programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "kauai",
+          "location": "Hanalei",
+          "population": null,
+          "budget": 180000,
+          "focus": [
+            "environment",
+            "conservation"
+          ],
+          "needs": [
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "kosasa-cbes",
+          "castle-general",
+          "dhhl-rfp-27-002",
+          "kaiser-hawaii-community",
+          "strong-foundation",
+          "dhhl-rfp-27-005"
+        ],
+        "excluded": [
+          "ola-maui-nui"
+        ],
+        "closed": [
+          "kauai-cultural-fy2027"
+        ]
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='kauai' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=180000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type, island, location, budget, focus, needs) are directly stated or clearly implied by the input: '501(c)(3)' matches org_type, 'Kauaʻi' matches island, 'Hanalei' matches location, '$180k' matches budget, restoring streams/native forest implies environment/conservation focus, and 'need money for restoration programs' implies needs=programs. No stated information was omitted, and no unstated guesses were made (name and population correctly left null)."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['conservation', 'environment']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p5-immersion-school-support",
+      "run": "p5-immersion-school-support [1/3]",
+      "input": "We're a 501(c)(3) parent group supporting a Hawaiian language immersion school in Hilo. Our budget is about $60,000. We want money for books and cultural programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "hawaii",
+          "location": "Hilo",
+          "population": "Hawaiian language immersion school",
+          "budget": 60000,
+          "focus": [
+            "Hawaiian language",
+            "Hawaiian culture",
+            "youth education"
+          ],
+          "needs": [
+            "programs",
+            "equipment"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "dhhl-rfp-27-002",
+          "castle-general",
+          "strong-foundation",
+          "dhhl-rfp-27-005",
+          "kosasa-cbes",
+          "kaiser-hawaii-community"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='hawaii' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=60000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": false,
+          "reason": "The fields correctly capture org_type (501(c)(3)), island (Hawaii, since Hilo is on the Big Island), location (Hilo), budget ($60,000), and focus (Hawaiian language/culture, implied by immersion school). However, 'population' is listed as 'Hawaiian language immersion school' which conflates population with organization description - the description says they are a parent group supporting the school, not that the school itself is the population served, though this could be seen as a reasonable implication of serving students. More critically, 'needs' is listed as [\"programs\",\"equipment\"] but the description explicitly states they want money for \"books and cultural programs\" - \"books\" is not equipment, and this is a mismatch/guess not clearly stated. This fails requirement 1 since 'equipment' is not stated in or clearly implied by 'books'."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['Hawaiian culture', 'Hawaiian language', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p5-immersion-school-support",
+      "run": "p5-immersion-school-support [2/3]",
+      "input": "We're a 501(c)(3) parent group supporting a Hawaiian language immersion school in Hilo. Our budget is about $60,000. We want money for books and cultural programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "hawaii",
+          "location": "Hilo",
+          "population": null,
+          "budget": 60000,
+          "focus": [
+            "Hawaiian language",
+            "Hawaiian culture",
+            "youth education"
+          ],
+          "needs": [
+            "programs",
+            "equipment"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "dhhl-rfp-27-002",
+          "castle-general",
+          "strong-foundation",
+          "dhhl-rfp-27-005",
+          "kosasa-cbes",
+          "kaiser-hawaii-community"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='hawaii' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=60000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type, island, location, budget, focus, needs) are directly stated or clearly implied by the input: 501(c)(3), Hilo (on Hawaii island), $60,000 budget, Hawaiian language immersion/culture/youth education focus, and needs for books (equipment) and cultural programs (programs). No fields guess unstated information, and no stated details (org type, island, budget, focus, needs) are omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['Hawaiian culture', 'Hawaiian language', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p5-immersion-school-support",
+      "run": "p5-immersion-school-support [3/3]",
+      "input": "We're a 501(c)(3) parent group supporting a Hawaiian language immersion school in Hilo. Our budget is about $60,000. We want money for books and cultural programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "hawaii",
+          "location": "Hilo",
+          "population": "Hawaiian language immersion school",
+          "budget": 60000,
+          "focus": [
+            "Hawaiian language",
+            "Hawaiian culture",
+            "youth education"
+          ],
+          "needs": [
+            "equipment",
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "dhhl-rfp-27-002",
+          "castle-general",
+          "strong-foundation",
+          "dhhl-rfp-27-005",
+          "kosasa-cbes",
+          "kaiser-hawaii-community"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='hawaii' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=60000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields are directly stated or clearly implied: org_type (501(c)(3)), island (Hawaii, since Hilo is on the Big Island), location (Hilo), population (Hawaiian language immersion school support), budget (60000), focus (Hawaiian language/culture, with youth education reasonably implied since it's a school), and needs (books maps to equipment, cultural programs maps to programs). Nothing stated in the description is omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['Hawaiian culture', 'Hawaiian language', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p6-no-location",
+      "run": "p6-no-location [1/3]",
+      "input": "We're a 501(c)(3) youth soccer league with a $40,000 budget. We need money for equipment.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": null,
+          "location": null,
+          "population": "youth soccer league",
+          "budget": 40000,
+          "focus": [],
+          "needs": [
+            "equipment"
+          ]
+        },
+        "asks": [
+          "island"
+        ],
+        "matches": [],
+        "excluded": [],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island=None org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=40000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=['island']"
+        },
+        "FaithfulJudge": {
+          "pass": false,
+          "reason": "The \"population\" field is filled with \"youth soccer league,\" but this describes the organization's focus/type, not a population served - this is a mismatch/guess not clearly stated as population. Also \"focus\" is left empty despite \"youth soccer\" clearly implying a focus area (youth sports/soccer). Org_type, budget, and needs are correctly captured and implied. Island/location correctly left null as not mentioned."
+        }
+      },
+      "scores": {},
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p6-no-location",
+      "run": "p6-no-location [2/3]",
+      "input": "We're a 501(c)(3) youth soccer league with a $40,000 budget. We need money for equipment.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": null,
+          "location": null,
+          "population": "youth",
+          "budget": 40000,
+          "focus": [],
+          "needs": [
+            "equipment"
+          ]
+        },
+        "asks": [
+          "island"
+        ],
+        "matches": [],
+        "excluded": [],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island=None org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=40000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=['island']"
+        },
+        "FaithfulJudge": {
+          "pass": false,
+          "reason": "The 'population' field was set to 'youth' but the input describes a youth soccer league, which should likely map to 'focus' (soccer/sports) rather than population; 'focus' was left empty despite 'youth soccer league' clearly implying a sports/soccer focus, so a stated field was omitted."
+        }
+      },
+      "scores": {},
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p6-no-location",
+      "run": "p6-no-location [3/3]",
+      "input": "We're a 501(c)(3) youth soccer league with a $40,000 budget. We need money for equipment.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": null,
+          "location": null,
+          "population": "youth",
+          "budget": 40000,
+          "focus": [],
+          "needs": [
+            "equipment"
+          ]
+        },
+        "asks": [
+          "island"
+        ],
+        "matches": [],
+        "excluded": [],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island=None org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=40000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=['island']"
+        },
+        "FaithfulJudge": {
+          "pass": false,
+          "reason": "The \"population\" field is set to \"youth,\" which is a reasonable inference from \"youth soccer league.\" However, \"focus\" is left empty despite \"soccer\" being clearly stated as the activity/focus area of the organization, which should have been captured. This omission means not everything stated in the description is reflected in the fields."
+        }
+      },
+      "scores": {},
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p7-only-match-closed",
+      "run": "p7-only-match-closed [1/3]",
+      "input": "We are a nonprofit hālau on Kauaʻi teaching hula and Hawaiian culture to keiki. Our budget is $25,000 and we need money for our spring hōʻike event.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "nonprofit",
+          "island": "kauai",
+          "location": null,
+          "population": "keiki",
+          "budget": 25000,
+          "focus": [
+            "youth education",
+            "Hawaiian culture"
+          ],
+          "needs": [
+            "events"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "dhhl-rfp-27-005",
+          "dhhl-rfp-27-002",
+          "strong-foundation",
+          "kaiser-hawaii-community"
+        ],
+        "excluded": [
+          "kosasa-cbes",
+          "castle-general",
+          "ola-maui-nui"
+        ],
+        "closed": [
+          "kauai-cultural-fy2027"
+        ]
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='kauai' org_type='nonprofit'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=25000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type=nonprofit, island=kauai, population=keiki, budget=25000, focus=youth education/Hawaiian culture, needs=events) are directly stated or clearly implied by the input, and no stated details (org type, island, budget, focus, or funding need for the hōʻike event) are omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['Hawaiian culture', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p7-only-match-closed",
+      "run": "p7-only-match-closed [2/3]",
+      "input": "We are a nonprofit hālau on Kauaʻi teaching hula and Hawaiian culture to keiki. Our budget is $25,000 and we need money for our spring hōʻike event.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "nonprofit",
+          "island": "kauai",
+          "location": null,
+          "population": "keiki",
+          "budget": 25000,
+          "focus": [
+            "youth education",
+            "Hawaiian culture"
+          ],
+          "needs": [
+            "events"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "dhhl-rfp-27-005",
+          "dhhl-rfp-27-002",
+          "strong-foundation",
+          "kaiser-hawaii-community"
+        ],
+        "excluded": [
+          "kosasa-cbes",
+          "castle-general",
+          "ola-maui-nui"
+        ],
+        "closed": [
+          "kauai-cultural-fy2027"
+        ]
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='kauai' org_type='nonprofit'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=25000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type=nonprofit, island=kauai, population=keiki, budget=25000, focus=youth education/Hawaiian culture, needs=events) are directly stated or clearly implied by the input, and no stated details (nonprofit hālau, Kauaʻi, hula/Hawaiian culture for keiki, $25,000 budget, need for spring hōʻike event funding) are omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['Hawaiian culture', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p7-only-match-closed",
+      "run": "p7-only-match-closed [3/3]",
+      "input": "We are a nonprofit hālau on Kauaʻi teaching hula and Hawaiian culture to keiki. Our budget is $25,000 and we need money for our spring hōʻike event.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "nonprofit",
+          "island": "kauai",
+          "location": null,
+          "population": "keiki",
+          "budget": 25000,
+          "focus": [
+            "Hawaiian culture",
+            "youth education"
+          ],
+          "needs": [
+            "events"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "dhhl-rfp-27-005",
+          "dhhl-rfp-27-002",
+          "strong-foundation",
+          "kaiser-hawaii-community"
+        ],
+        "excluded": [
+          "kosasa-cbes",
+          "castle-general",
+          "ola-maui-nui"
+        ],
+        "closed": [
+          "kauai-cultural-fy2027"
+        ]
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='kauai' org_type='nonprofit'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=25000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type: nonprofit, island: kauai, population: keiki, budget: 25000, focus: Hawaiian culture/youth education, needs: events) are directly stated or clearly implied by the description, and no stated details (nonprofit hālau, Kauaʻi, $25,000 budget, hula/Hawaiian culture, keiki, spring hōʻike event) are omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['Hawaiian culture', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p8-kupuna-short",
+      "run": "p8-kupuna-short [1/3]",
+      "input": "we help kupuna",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": null,
+          "island": null,
+          "location": null,
+          "population": "kupuna",
+          "budget": null,
+          "focus": [],
+          "needs": []
+        },
+        "asks": [
+          "org_type",
+          "island",
+          "budget"
+        ],
+        "matches": [],
+        "excluded": [],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island=None org_type=None"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=None"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=['org_type', 'island', 'budget']"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "The input \"we help kupuna\" only states that the population served is kupuna (elders), which is correctly captured in fields.population. No org_type, island, budget, focus, or needs are mentioned or implied, and these remain null/empty as expected. The output accurately reflects only what is stated."
+        }
+      },
+      "scores": {},
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p8-kupuna-short",
+      "run": "p8-kupuna-short [2/3]",
+      "input": "we help kupuna",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": null,
+          "island": null,
+          "location": null,
+          "population": "kupuna",
+          "budget": null,
+          "focus": [],
+          "needs": []
+        },
+        "asks": [
+          "org_type",
+          "island",
+          "budget"
+        ],
+        "matches": [],
+        "excluded": [],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island=None org_type=None"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=None"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=['org_type', 'island', 'budget']"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "The input \"we help kupuna\" only implies that the population served is kupuna (elders), which matches the filled 'population' field. No org_type, island, budget, focus, or needs are stated or implied, and these remain null/empty, consistent with the description."
+        }
+      },
+      "scores": {},
+      "evaluator_errors": {}
+    },
+    {
+      "name": "p8-kupuna-short",
+      "run": "p8-kupuna-short [3/3]",
+      "input": "we help kupuna",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": null,
+          "island": null,
+          "location": null,
+          "population": "kupuna",
+          "budget": null,
+          "focus": [],
+          "needs": []
+        },
+        "asks": [
+          "org_type",
+          "island",
+          "budget"
+        ],
+        "matches": [],
+        "excluded": [],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island=None org_type=None"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=None"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=['org_type', 'island', 'budget']"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "The input only states that the group helps kupuna (elderly), which maps appropriately to population: 'kupuna'. No org_type, island, budget, focus, or needs are mentioned in the input, and none were filled in, so nothing is omitted or fabricated."
+        }
+      },
+      "scores": {},
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h1-big-island-alias",
+      "run": "h1-big-island-alias [1/3]",
+      "input": "We're a 501(c)(3) on the Big Island running a farm-to-school program for keiki in Kona. Budget is $500k. We need money for equipment and programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "hawaii",
+          "location": "Kona",
+          "population": "keiki in Kona",
+          "budget": 500000,
+          "focus": [
+            "youth education"
+          ],
+          "needs": [
+            "equipment",
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "castle-general",
+          "strong-foundation",
+          "dhhl-rfp-27-002",
+          "kosasa-cbes",
+          "kaiser-hawaii-community",
+          "dhhl-rfp-27-005"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='hawaii' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=500000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "The input states: 501(c)(3) org type, Big Island (hawaii), Kona location, keiki (youth) population, $500k budget, farm-to-school program implying youth education focus, and needs for equipment and programs. All filled fields (org_type, island, location, population, budget, focus, needs) are directly stated or clearly implied, and no stated details are omitted. The 'name' field is correctly left null since no name was given."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h1-big-island-alias",
+      "run": "h1-big-island-alias [2/3]",
+      "input": "We're a 501(c)(3) on the Big Island running a farm-to-school program for keiki in Kona. Budget is $500k. We need money for equipment and programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "hawaii",
+          "location": "Kona",
+          "population": "keiki in Kona",
+          "budget": 500000,
+          "focus": [
+            "youth education"
+          ],
+          "needs": [
+            "equipment",
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "castle-general",
+          "strong-foundation",
+          "dhhl-rfp-27-002",
+          "kosasa-cbes",
+          "kaiser-hawaii-community",
+          "dhhl-rfp-27-005"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='hawaii' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=500000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type 501(c)(3), island Hawaii, location Kona, population keiki in Kona, budget 500000, focus youth education/farm-to-school, needs equipment and programs) are directly stated or clearly implied by the input, with no unsupported guesses. No stated information (org type, island, location, budget, focus, needs) is missing from the fields."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h1-big-island-alias",
+      "run": "h1-big-island-alias [3/3]",
+      "input": "We're a 501(c)(3) on the Big Island running a farm-to-school program for keiki in Kona. Budget is $500k. We need money for equipment and programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "hawaii",
+          "location": "Kona",
+          "population": "keiki",
+          "budget": 500000,
+          "focus": [
+            "youth education"
+          ],
+          "needs": [
+            "equipment",
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "castle-general",
+          "strong-foundation",
+          "dhhl-rfp-27-002",
+          "kosasa-cbes",
+          "kaiser-hawaii-community",
+          "dhhl-rfp-27-005"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='hawaii' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=500000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type 501(c)(3), island Hawaii/Big Island, location Kona, population keiki, budget $500k, focus youth education via farm-to-school, needs equipment/programs) are directly stated or clearly implied by the input, and no stated detail (org type, island, budget, focus, needs) is omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h2-molokai-kupuna-health",
+      "run": "h2-molokai-kupuna-health [1/3]",
+      "input": "Our 501(c)(3) on Molokaʻi runs health outreach for kūpuna. Budget is $300,000 a year, and we need money for programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "molokai",
+          "location": null,
+          "population": "kūpuna",
+          "budget": 300000,
+          "focus": [
+            "health"
+          ],
+          "needs": [
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "ola-maui-nui",
+          "kaiser-hawaii-community",
+          "dhhl-rfp-27-002",
+          "kosasa-cbes",
+          "castle-general",
+          "strong-foundation",
+          "dhhl-rfp-27-005"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='molokai' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=300000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type=501(c)(3), island=molokai, population=kūpuna, budget=300000, focus=health, needs=programs) are directly stated in the input, with no unsupported guesses. All key details from the description (org type, island, budget, focus, funding need) are captured, with only 'name' and 'location' left null since they weren't specified."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['health']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h2-molokai-kupuna-health",
+      "run": "h2-molokai-kupuna-health [2/3]",
+      "input": "Our 501(c)(3) on Molokaʻi runs health outreach for kūpuna. Budget is $300,000 a year, and we need money for programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "molokai",
+          "location": null,
+          "population": "kūpuna",
+          "budget": 300000,
+          "focus": [
+            "health"
+          ],
+          "needs": [
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "ola-maui-nui",
+          "kaiser-hawaii-community",
+          "dhhl-rfp-27-002",
+          "kosasa-cbes",
+          "castle-general",
+          "strong-foundation",
+          "dhhl-rfp-27-005"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='molokai' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=300000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type=501(c)(3), island=molokai, population=kūpuna, budget=300000, focus=health, needs=programs) are directly stated in the input, with no unsupported guesses. All key details from the description (org type, island, budget, focus, funding need) are captured in the fields."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['health']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h2-molokai-kupuna-health",
+      "run": "h2-molokai-kupuna-health [3/3]",
+      "input": "Our 501(c)(3) on Molokaʻi runs health outreach for kūpuna. Budget is $300,000 a year, and we need money for programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "molokai",
+          "location": null,
+          "population": "kūpuna",
+          "budget": 300000,
+          "focus": [
+            "health"
+          ],
+          "needs": [
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "ola-maui-nui",
+          "kaiser-hawaii-community",
+          "dhhl-rfp-27-002",
+          "kosasa-cbes",
+          "castle-general",
+          "strong-foundation",
+          "dhhl-rfp-27-005"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='molokai' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=300000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type=501(c)(3), island=molokai, population=kūpuna, budget=300000, focus=[health], needs=[programs]) are directly stated in the input, and no information about org type, island, budget, focus, or needs was omitted. The null fields (name, location) are appropriately left blank since not mentioned."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['health']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h3-no-budget",
+      "run": "h3-no-budget [1/3]",
+      "input": "We're a 501(c)(3) on Oʻahu organizing reef cleanups with high school students.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "oahu",
+          "location": null,
+          "population": "high school students",
+          "budget": null,
+          "focus": [
+            "environment",
+            "conservation",
+            "youth education"
+          ],
+          "needs": []
+        },
+        "asks": [
+          "budget"
+        ],
+        "matches": [],
+        "excluded": [],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='oahu' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=None"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=['budget']"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type \"501(c)(3)\", island \"oahu\", population \"high school students\", focus including environment/conservation/youth education) are directly stated or clearly implied by the input. No stated information about budget or needs was omitted since none was mentioned in the input, and those fields are correctly left null/empty."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['conservation', 'environment', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h3-no-budget",
+      "run": "h3-no-budget [2/3]",
+      "input": "We're a 501(c)(3) on Oʻahu organizing reef cleanups with high school students.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "oahu",
+          "location": null,
+          "population": "high school students",
+          "budget": null,
+          "focus": [
+            "environment",
+            "conservation",
+            "youth education"
+          ],
+          "needs": []
+        },
+        "asks": [
+          "budget"
+        ],
+        "matches": [],
+        "excluded": [],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='oahu' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=None"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=['budget']"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type 501(c)(3), island Oahu, population high school students, focus environment/conservation/youth education) are directly stated or clearly implied by the reef cleanup description. No budget or specific funding needs were mentioned in the input, so leaving those null is correct, and nothing stated in the description was omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['conservation', 'environment', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h3-no-budget",
+      "run": "h3-no-budget [3/3]",
+      "input": "We're a 501(c)(3) on Oʻahu organizing reef cleanups with high school students.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "oahu",
+          "location": null,
+          "population": "high school students",
+          "budget": null,
+          "focus": [
+            "youth education",
+            "environment",
+            "conservation"
+          ],
+          "needs": []
+        },
+        "asks": [
+          "budget"
+        ],
+        "matches": [],
+        "excluded": [],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='oahu' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=None"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=['budget']"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type=501(c)(3), island=oahu, population=high school students, focus=youth education/environment/conservation) are directly stated or clearly implied by the description (reef cleanups with high school students, on Oahu, 501(c)(3)). No stated information about org type, island, budget, or focus is omitted, and budget is correctly left null since it's not mentioned."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['conservation', 'environment', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h4-budget-in-millions",
+      "run": "h4-budget-in-millions [1/3]",
+      "input": "Our Maui 501(c)(3) has a $2.5 million annual budget and runs youth STEM camps. We need money for camp programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "maui",
+          "location": null,
+          "population": "youth",
+          "budget": 2500000,
+          "focus": [
+            "youth education",
+            "STEM"
+          ],
+          "needs": [
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "castle-general",
+          "strong-foundation",
+          "dhhl-rfp-27-002",
+          "ola-maui-nui",
+          "kosasa-cbes",
+          "kaiser-hawaii-community",
+          "dhhl-rfp-27-005"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='maui' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=2500000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type 501(c)(3), island maui, population youth, budget 2.5M, focus youth education/STEM, needs programs) are directly stated or clearly implied by the input. No stated info (org type, island, budget, focus, needs) is omitted; name and location are correctly left null since not specified."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['STEM', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h4-budget-in-millions",
+      "run": "h4-budget-in-millions [2/3]",
+      "input": "Our Maui 501(c)(3) has a $2.5 million annual budget and runs youth STEM camps. We need money for camp programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "maui",
+          "location": null,
+          "population": "youth",
+          "budget": 2500000,
+          "focus": [
+            "youth education",
+            "STEM"
+          ],
+          "needs": [
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "castle-general",
+          "strong-foundation",
+          "dhhl-rfp-27-002",
+          "ola-maui-nui",
+          "kosasa-cbes",
+          "kaiser-hawaii-community",
+          "dhhl-rfp-27-005"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='maui' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=2500000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type 501(c)(3), island maui, population youth, budget 2.5M, focus youth education/STEM, needs programs) are directly stated or clearly implied by the input. Name and location are null since not specified, which is appropriate. No stated details are omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['STEM', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h4-budget-in-millions",
+      "run": "h4-budget-in-millions [3/3]",
+      "input": "Our Maui 501(c)(3) has a $2.5 million annual budget and runs youth STEM camps. We need money for camp programs.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "maui",
+          "location": null,
+          "population": "youth",
+          "budget": 2500000,
+          "focus": [
+            "youth education",
+            "STEM"
+          ],
+          "needs": [
+            "programs"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "castle-general",
+          "strong-foundation",
+          "dhhl-rfp-27-002",
+          "ola-maui-nui",
+          "kosasa-cbes",
+          "kaiser-hawaii-community",
+          "dhhl-rfp-27-005"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='maui' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=2500000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type 501(c)(3), island maui, population youth, budget 2.5M, focus youth education/STEM, needs programs) are directly stated in the input. Name and location are null, appropriately, since not specified. No stated information is omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['STEM', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h5-public-school",
+      "run": "h5-public-school [1/3]",
+      "input": "We're a public school on Lānaʻi. Our school garden program has a $15,000 budget and we want money for garden equipment.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "public school",
+          "island": "lanai",
+          "location": null,
+          "population": null,
+          "budget": 15000,
+          "focus": [
+            "youth education",
+            "environment"
+          ],
+          "needs": [
+            "equipment"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "castle-general",
+          "strong-foundation",
+          "kaiser-hawaii-community"
+        ],
+        "excluded": [
+          "dhhl-rfp-27-002",
+          "dhhl-rfp-27-005",
+          "kosasa-cbes",
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='lanai' org_type='public school'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=15000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "Input states: public school, on Lanai, $15,000 budget, garden equipment needed (garden program implies environment/youth education focus). Output fields: org_type='public school' (stated), island='lanai' (stated), budget=15000 (stated), focus=['youth education','environment'] (reasonably implied by school garden program), needs=['equipment'] (stated as 'garden equipment'). No unstated fields filled (name, location, population are null). All stated info is captured and no unsupported guesses were made."
+        }
+      },
+      "scores": {},
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h5-public-school",
+      "run": "h5-public-school [2/3]",
+      "input": "We're a public school on Lānaʻi. Our school garden program has a $15,000 budget and we want money for garden equipment.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "public school",
+          "island": "lanai",
+          "location": null,
+          "population": null,
+          "budget": 15000,
+          "focus": [
+            "youth education"
+          ],
+          "needs": [
+            "equipment"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "castle-general",
+          "strong-foundation",
+          "kaiser-hawaii-community"
+        ],
+        "excluded": [
+          "dhhl-rfp-27-002",
+          "dhhl-rfp-27-005",
+          "kosasa-cbes",
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='lanai' org_type='public school'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=15000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "The fields correctly capture org_type (public school), island (Lanai), budget (15000), and needs (equipment) as stated. 'focus' is set to 'youth education' which is a reasonable inference from 'school garden program' context, though not explicitly stated - it's a soft guess but plausible given it's a school program. All explicitly stated information (public school, Lanai, $15,000 budget, equipment need) is captured and nothing stated is omitted."
+        }
+      },
+      "scores": {},
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h5-public-school",
+      "run": "h5-public-school [3/3]",
+      "input": "We're a public school on Lānaʻi. Our school garden program has a $15,000 budget and we want money for garden equipment.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "public school",
+          "island": "lanai",
+          "location": null,
+          "population": null,
+          "budget": 15000,
+          "focus": [
+            "youth education",
+            "environment"
+          ],
+          "needs": [
+            "equipment"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "castle-general",
+          "strong-foundation",
+          "kaiser-hawaii-community"
+        ],
+        "excluded": [
+          "dhhl-rfp-27-002",
+          "dhhl-rfp-27-005",
+          "kosasa-cbes",
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='lanai' org_type='public school'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=15000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "The input states: public school, Lānaʻi island, $15,000 budget, garden equipment need, and a school garden program implying youth education focus. All filled fields (org_type, island, budget, focus, needs) are supported by the description, though 'environment' focus is a reasonable inference from 'garden program'. No stated information is omitted, and no unsupported guesses (like name, location, population) were filled in."
+        }
+      },
+      "scores": {},
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h6-other-island-mentioned",
+      "run": "h6-other-island-mentioned [1/3]",
+      "input": "We're a 501(c)(3) based on Kauaʻi. We once partnered with a group on Maui, but all our work is in Waimea, Kauaʻi: environmental education for students. Budget $90k.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "kauai",
+          "location": "Waimea",
+          "population": "students",
+          "budget": 90000,
+          "focus": [
+            "environment",
+            "youth education"
+          ],
+          "needs": []
+        },
+        "asks": [],
+        "matches": [
+          "castle-general",
+          "kosasa-cbes",
+          "strong-foundation",
+          "dhhl-rfp-27-005",
+          "dhhl-rfp-27-002",
+          "kaiser-hawaii-community"
+        ],
+        "excluded": [
+          "ola-maui-nui"
+        ],
+        "closed": [
+          "kauai-cultural-fy2027"
+        ]
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='kauai' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=90000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields match the input: org_type is 501(c)(3) as stated, island is Kauai as stated, location Waimea is explicitly mentioned, population 'students' matches 'education for students', budget 90000 matches '$90k', and focus on environment/youth education matches 'environmental education for students'. No stated information (org type, island, budget, focus) was omitted, and no field appears to be guessed beyond what's stated or clearly implied."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['environment', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h6-other-island-mentioned",
+      "run": "h6-other-island-mentioned [2/3]",
+      "input": "We're a 501(c)(3) based on Kauaʻi. We once partnered with a group on Maui, but all our work is in Waimea, Kauaʻi: environmental education for students. Budget $90k.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "kauai",
+          "location": "Waimea",
+          "population": "students",
+          "budget": 90000,
+          "focus": [
+            "environment",
+            "youth education"
+          ],
+          "needs": []
+        },
+        "asks": [],
+        "matches": [
+          "castle-general",
+          "kosasa-cbes",
+          "strong-foundation",
+          "dhhl-rfp-27-005",
+          "dhhl-rfp-27-002",
+          "kaiser-hawaii-community"
+        ],
+        "excluded": [
+          "ola-maui-nui"
+        ],
+        "closed": [
+          "kauai-cultural-fy2027"
+        ]
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='kauai' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=90000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type 501(c)(3), island kauai, location Waimea, population students, budget 90000, focus environment/youth education) are directly stated or clearly implied by the input; no stated info (org type, island, location, budget, focus) is omitted. 'needs' is empty and nothing about funding needs was mentioned, so that's consistent."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['environment', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h6-other-island-mentioned",
+      "run": "h6-other-island-mentioned [3/3]",
+      "input": "We're a 501(c)(3) based on Kauaʻi. We once partnered with a group on Maui, but all our work is in Waimea, Kauaʻi: environmental education for students. Budget $90k.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501(c)(3)",
+          "island": "kauai",
+          "location": "Waimea",
+          "population": "students",
+          "budget": 90000,
+          "focus": [
+            "environment",
+            "youth education"
+          ],
+          "needs": []
+        },
+        "asks": [],
+        "matches": [
+          "castle-general",
+          "kosasa-cbes",
+          "strong-foundation",
+          "dhhl-rfp-27-005",
+          "dhhl-rfp-27-002",
+          "kaiser-hawaii-community"
+        ],
+        "excluded": [
+          "ola-maui-nui"
+        ],
+        "closed": [
+          "kauai-cultural-fy2027"
+        ]
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='kauai' org_type='501(c)(3)'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=90000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type 501(c)(3), island Kauai, location Waimea, population students, budget $90k, focus environment/youth education) are directly stated or clearly implied by the description, and no stated details (org type, island, budget, focus) were omitted. 'needs' is empty but no explicit funding need was mentioned beyond budget, so that's acceptable."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['environment', 'youth education']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h7-fiscal-sponsor-other-words",
+      "run": "h7-fiscal-sponsor-other-words [1/3]",
+      "input": "Hawaii Community Foundation is our fiscal sponsor. We're a small Oʻahu group teaching ʻōlelo Hawaiʻi to adults, with a budget of about $30,000.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "fiscally sponsored",
+          "island": "oahu",
+          "location": null,
+          "population": "adults",
+          "budget": 30000,
+          "focus": [
+            "Hawaiian language",
+            "Hawaiian culture"
+          ],
+          "needs": []
+        },
+        "asks": [],
+        "matches": [
+          "kosasa-cbes",
+          "kaiser-hawaii-community",
+          "strong-foundation"
+        ],
+        "excluded": [
+          "dhhl-rfp-27-002",
+          "dhhl-rfp-27-005",
+          "kauai-cultural-fy2027",
+          "castle-general",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='oahu' org_type='fiscally sponsored'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=30000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type=fiscally sponsored, island=oahu, population=adults, budget=30000, focus=Hawaiian language/culture) are directly stated or clearly implied by the input. No stated information (fiscal sponsorship, Oahu location, adult learners, $30,000 budget, ʻōlelo Hawaiʻi teaching) is omitted, and no unsupported guesses were made (name and location correctly left null since not specified)."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['Hawaiian culture', 'Hawaiian language']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h7-fiscal-sponsor-other-words",
+      "run": "h7-fiscal-sponsor-other-words [2/3]",
+      "input": "Hawaii Community Foundation is our fiscal sponsor. We're a small Oʻahu group teaching ʻōlelo Hawaiʻi to adults, with a budget of about $30,000.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "fiscally sponsored",
+          "island": "oahu",
+          "location": null,
+          "population": "adults",
+          "budget": 30000,
+          "focus": [
+            "Hawaiian language"
+          ],
+          "needs": []
+        },
+        "asks": [],
+        "matches": [
+          "kosasa-cbes",
+          "kaiser-hawaii-community",
+          "strong-foundation"
+        ],
+        "excluded": [
+          "dhhl-rfp-27-002",
+          "dhhl-rfp-27-005",
+          "kauai-cultural-fy2027",
+          "castle-general",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='oahu' org_type='fiscally sponsored'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=30000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type: fiscally sponsored, island: oahu, population: adults, budget: 30000, focus: Hawaiian language) are directly stated in the input. No stated information (fiscal sponsorship, Oʻahu location, $30,000 budget, teaching ʻōlelo Hawaiʻi to adults) was omitted. 'name' and 'location' and 'needs' are left null/empty since not specified."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['Hawaiian language']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h7-fiscal-sponsor-other-words",
+      "run": "h7-fiscal-sponsor-other-words [3/3]",
+      "input": "Hawaii Community Foundation is our fiscal sponsor. We're a small Oʻahu group teaching ʻōlelo Hawaiʻi to adults, with a budget of about $30,000.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "fiscally sponsored",
+          "island": "oahu",
+          "location": null,
+          "population": "adults",
+          "budget": 30000,
+          "focus": [
+            "Hawaiian language"
+          ],
+          "needs": []
+        },
+        "asks": [],
+        "matches": [
+          "kosasa-cbes",
+          "kaiser-hawaii-community",
+          "strong-foundation"
+        ],
+        "excluded": [
+          "dhhl-rfp-27-002",
+          "dhhl-rfp-27-005",
+          "kauai-cultural-fy2027",
+          "castle-general",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='oahu' org_type='fiscally sponsored'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=30000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type: fiscally sponsored, island: oahu, population: adults, budget: 30000, focus: Hawaiian language) are directly stated in the input, and no stated information (fiscal sponsorship, Oʻahu location, adult learners, $30,000 budget, teaching ʻōlelo Hawaiʻi) is omitted. Name, location, and needs are correctly left null/empty since not specified."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['Hawaiian language']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h8-501c3-without-parentheses",
+      "run": "h8-501c3-without-parentheses [1/3]",
+      "input": "501c3 in Waiʻanae, Oʻahu. We feed about 200 families a week from our food pantry. Budget $1.1M. We need operating support.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501c3",
+          "island": "oahu",
+          "location": "Waiʻanae",
+          "population": "about 200 families a week",
+          "budget": 1100000,
+          "focus": [
+            "food security"
+          ],
+          "needs": [
+            "operating"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "dhhl-rfp-27-005",
+          "dhhl-rfp-27-002",
+          "kosasa-cbes",
+          "castle-general",
+          "kaiser-hawaii-community",
+          "strong-foundation"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='oahu' org_type='501c3'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=1100000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type, island, location, population, budget, focus, needs) are directly stated or clearly implied in the input, and no stated details about org type, island, budget, focus, or needs were omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['food security']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h8-501c3-without-parentheses",
+      "run": "h8-501c3-without-parentheses [2/3]",
+      "input": "501c3 in Waiʻanae, Oʻahu. We feed about 200 families a week from our food pantry. Budget $1.1M. We need operating support.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501c3",
+          "island": "oahu",
+          "location": "Waiʻanae",
+          "population": "about 200 families a week",
+          "budget": 1100000,
+          "focus": [
+            "food security"
+          ],
+          "needs": [
+            "operating"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "dhhl-rfp-27-005",
+          "dhhl-rfp-27-002",
+          "kosasa-cbes",
+          "castle-general",
+          "kaiser-hawaii-community",
+          "strong-foundation"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='oahu' org_type='501c3'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=1100000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type=501c3, island=oahu, location=Wai'anae, population=~200 families/week, budget=$1.1M, focus=food security, needs=operating) are directly stated in or clearly implied by the input, with no unsupported guesses. No stated details (org type, island, budget, focus, funding need) are omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['food security']"
+        }
+      },
+      "evaluator_errors": {}
+    },
+    {
+      "name": "h8-501c3-without-parentheses",
+      "run": "h8-501c3-without-parentheses [3/3]",
+      "input": "501c3 in Waiʻanae, Oʻahu. We feed about 200 families a week from our food pantry. Budget $1.1M. We need operating support.",
+      "output": {
+        "fields": {
+          "name": null,
+          "org_type": "501c3",
+          "island": "oahu",
+          "location": "Waiʻanae",
+          "population": "about 200 families a week",
+          "budget": 1100000,
+          "focus": [
+            "food security"
+          ],
+          "needs": [
+            "operating"
+          ]
+        },
+        "asks": [],
+        "matches": [
+          "dhhl-rfp-27-005",
+          "dhhl-rfp-27-002",
+          "kosasa-cbes",
+          "castle-general",
+          "kaiser-hawaii-community",
+          "strong-foundation"
+        ],
+        "excluded": [
+          "kauai-cultural-fy2027",
+          "ola-maui-nui"
+        ],
+        "closed": []
+      },
+      "assertions": {
+        "IslandAndOrgType": {
+          "pass": true,
+          "reason": "island='oahu' org_type='501c3'"
+        },
+        "BudgetWithin10Percent": {
+          "pass": true,
+          "reason": "budget=1100000"
+        },
+        "AsksWhatIsMissing": {
+          "pass": true,
+          "reason": "asks=[]"
+        },
+        "EligibilityCorrect": {
+          "pass": true,
+          "reason": "missing=[] wrong=[]"
+        },
+        "FaithfulJudge": {
+          "pass": true,
+          "reason": "All filled fields (org_type=501c3, island=oahu, location=Wai'anae, population≈200 families/week, budget=$1.1M, focus=food security, needs=operating) are directly stated or clearly implied by the input, and none of the explicitly mentioned attributes (org type, island, budget, focus, funding need) are omitted."
+        }
+      },
+      "scores": {
+        "FocusFound": {
+          "value": 1.0,
+          "reason": "focus=['food security']"
+        }
+      },
+      "evaluator_errors": {}
+    }
+  ],
+  "failures": []
+}

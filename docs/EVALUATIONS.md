@@ -23,6 +23,7 @@ uv run python -m evals.review compare
 | `evals/dataset.py` | the cases, the task, and the evaluators (dataset `v1`) |
 | `evals/run.py` | runs the set through Pydantic Evals and saves results |
 | `evals/results/baseline.json`, `gemini-flash.json` | every run: input, output, each check and its reason |
+| `evals/results/*-rerun.json` | the same two configurations run again, to measure judge noise |
 | `evals/human_review.csv` | my pass/fail labels next to the judge's |
 | `evals/results/judge_agreement.json` | agreement between me and the judge |
 
@@ -118,10 +119,41 @@ run than another, which is why the judge is compared with my own labels below.
 
 `evals/human_review.csv` lists the 16 baseline cases (first run of each) with the
 description and extracted fields. I labeled each pass or fail with the same rubric
-**before** reading the judge's verdict, then ran `python -m evals.review compare`.
+**before** reading the judge's verdict, then ran `python -m evals.review compare`
+(saved in `evals/results/judge_agreement.json`).
 
-_Results go here after labeling: agreement rate, the 2×2 table, and each disagreement
-with who I think was right and why._
+| | Judge: pass | Judge: fail |
+|---|---|---|
+| **Me: pass** | 11 | 1 |
+| **Me: fail** | 1 | 3 |
+
+**Agreement: 14 of 16 (87.5%).** We agreed on the clear failures: the public school
+with no org type (h5), "youth education" for a soccer league (p6), and the reef
+cleanup with no focus area (h3).
+
+The two disagreements:
+
+- **p1, O'ahu youth coding: me pass, judge fail.** The extraction listed
+  `needs: ["programs", "equipment", "events"]`. The description mentions laptops and a
+  summer program, but no event. The judge caught a small made-up need that I missed
+  when reading quickly. **The judge was right.**
+- **p7, Kauaʻi hālau: me fail, judge pass.** My note: "they need MONEY for their spring
+  event." The extraction said `needs: ["events"]`, and in the app `needs` means "money
+  needed for" (the page labels it that way). The review sheet showed only the raw field
+  name, so I read it as "they need events." **The rubric and sheet were unclear, not the
+  extraction.** A clearer sheet would label the column "money needed for."
+
+So the judge is a useful second reader for small invented details, which a person
+skims past. It is not a replacement for a person on what a field means in the
+product: in p6 it was right that soccer isn't education, but it doesn't know the app
+has no sports area to choose.
+
+**The judge is also not repeatable.** After the comparison runs were saved, both were
+run again with the same settings (`evals/results/*-rerun.json`). Every deterministic
+check gave identical counts, but the judge's pass count moved from 38 to 42 out of 48
+for the baseline and from 45 to 44 for Gemini Flash. A judge difference of a few runs
+between two configurations is within this noise. The deterministic checks are the
+stable signal.
 
 ## What I learned
 
