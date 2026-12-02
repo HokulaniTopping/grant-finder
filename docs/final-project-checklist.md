@@ -163,7 +163,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [x] Logfire traces agent calls (local runs confirmed in Live; Cloud Run still needs LOGFIRE_TOKEN in Secret Manager)
 - [x] uv manages dependencies; `uv.lock` committed
 - [x] Ruff, mypy, and pytest run in GitHub Actions (`.github/workflows/ci.yml`)
-- [ ] Dockerfile
+- [x] Dockerfile (and .dockerignore)
 - [ ] Deployed to Google Cloud Run
 - [ ] Credentials stored in Google Secret Manager
 
