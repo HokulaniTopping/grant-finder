@@ -1,0 +1,23 @@
+# Secrets: passed in at run time, never baked into the image.
+.env
+.env.*
+
+# Local environment and history.
+.venv
+.git
+.github
+
+# Caches and local tool files.
+__pycache__/
+*.pyc
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.qodo
+
+# Not needed to run the app.
+tests
+docs
+db
+data
+*.md
