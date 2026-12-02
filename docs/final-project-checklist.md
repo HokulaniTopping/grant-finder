@@ -165,7 +165,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [x] Ruff, mypy, and pytest run in GitHub Actions (`.github/workflows/ci.yml`)
 - [x] Dockerfile (and .dockerignore)
 - [x] Docker container connects to Neon with secrets passed in at run time (`docker run --env-file .env`), none baked into the image
-- [ ] Deployed to Google Cloud Run
+- [ ] Deployed to Google Cloud Run (steps in `docs/DEPLOY.md`)
 - [ ] Credentials stored in Google Secret Manager
 
 ### Core workflow (15 pts)
@@ -201,8 +201,8 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 
 ### Deployment and spending controls (5 pts)
 - [ ] Public Cloud Run URL, checked from another machine
-- [ ] Merges to the default branch redeploy the app
-- [ ] Dedicated PostgreSQL login role for the app, granted only the operations it needs on each table
+- [ ] Merges to the default branch redeploy the app (`deploy` job in `ci.yml`; turns on once the GCP_* variables are set)
+- [ ] Dedicated PostgreSQL login role for the app, granted only the operations it needs on each table (`grant_finder_app` migration + `tests/test_app_role.py`; you set its password in Neon)
 - [ ] Cloud Run connects as that role; credentials and other secrets come from Secret Manager
 - [ ] Spending limit on the model key
 - [ ] Maximum number of instances set on the Cloud Run service
