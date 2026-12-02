@@ -187,7 +187,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [x] Versioned Pydantic Evals set with at least 15 cases (input + expected result); the 8 proposal cases count
 - [x] At least one deterministic check (e.g. extracted island and org type match exactly)
 - [x] An LLM-judge rubric (e.g. "does the one-line reason follow from the eligibility sentence?")
-- [ ] Compare the judge's decisions with your own judgments (fill in `my_verdict` in `evals/human_review.csv`, then `uv run python -m evals.review compare`)
+- [x] Compare the judge's decisions with your own judgments (14/16 agree; see `docs/EVALUATIONS.md`)
 - [x] Baseline run, then change one factor (model, temperature, or tools) and rerun the same cases
 - [x] `docs/EVALUATIONS.md`: baseline settings, the changed factor, results for both runs, what you learned
 - [x] Images in the write-up (chart comparing runs, or screenshots of interesting cases)

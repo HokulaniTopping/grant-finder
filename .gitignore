@@ -9,3 +9,5 @@ wheels/
 # Virtual environments
 .venv
 .env
+# Spreadsheet app copies of CSVs; the CSV is the file that counts.
+*.numbers
