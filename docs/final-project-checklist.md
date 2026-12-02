@@ -140,7 +140,7 @@ Each case should have a test or a recorded check.
 - [x] 8. "we help kupuna": app asks follow-up questions before matching
 
 ### Acceptance criteria
-- [ ] AC1: For the O'ahu 501(c)(3) youth education profile, org type, island, focus area, and budget are extracted correctly (passes with a fake model and in one live run; the evals will check it for real)
+- [x] AC1: For the O'ahu 501(c)(3) youth education profile, org type, island, focus area, and budget are extracted correctly (eval case `p1-oahu-youth-coding`: 3/3 runs pass)
 - [x] AC2: For that profile, relevant grants come first and ineligible ones are filtered out with a reason
 - [x] AC3: With no island or location, the app asks for location before matching
 
@@ -159,7 +159,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [x] Pydantic AI implements the LLM agent
 - [x] Linked records in PostgreSQL on Neon
 - [x] pgvector stores grant embeddings in the same database
-- [ ] Pydantic Evals runs the eval cases
+- [x] Pydantic Evals runs the eval cases
 - [x] Logfire traces agent calls (local runs confirmed in Live; Cloud Run still needs LOGFIRE_TOKEN in Secret Manager)
 - [x] uv manages dependencies; `uv.lock` committed
 - [x] Ruff, mypy, and pytest run in GitHub Actions (`.github/workflows/ci.yml`)
@@ -184,13 +184,13 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [x] Run the new migration on Neon, then `uv run python -m db.embed_grants` once
 
 ### Evaluation (10 pts)
-- [ ] Versioned Pydantic Evals set with at least 15 cases (input + expected result); the 8 proposal cases count
-- [ ] At least one deterministic check (e.g. extracted island and org type match exactly)
-- [ ] An LLM-judge rubric (e.g. "does the one-line reason follow from the eligibility sentence?")
-- [ ] Compare the judge's decisions with your own judgments
-- [ ] Baseline run, then change one factor (model, temperature, or tools) and rerun the same cases
-- [ ] `docs/EVALUATIONS.md`: baseline settings, the changed factor, results for both runs, what you learned
-- [ ] Images in the write-up (chart comparing runs, or screenshots of interesting cases)
+- [x] Versioned Pydantic Evals set with at least 15 cases (input + expected result); the 8 proposal cases count
+- [x] At least one deterministic check (e.g. extracted island and org type match exactly)
+- [x] An LLM-judge rubric (e.g. "does the one-line reason follow from the eligibility sentence?")
+- [ ] Compare the judge's decisions with your own judgments (fill in `my_verdict` in `evals/human_review.csv`, then `uv run python -m evals.review compare`)
+- [x] Baseline run, then change one factor (model, temperature, or tools) and rerun the same cases
+- [x] `docs/EVALUATIONS.md`: baseline settings, the changed factor, results for both runs, what you learned
+- [x] Images in the write-up (chart comparing runs, or screenshots of interesting cases)
 - [ ] Explain how the synthetic profiles were checked against real user inputs (the staff interview helps here)
 
 ### Tests and CI (5 pts)
