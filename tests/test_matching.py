@@ -121,3 +121,58 @@ def test_search_results_flag_closed_grants_closest_first() -> None:
     assert [r.slug for r in results] == ["castle-general", "kauai-cultural-fy2027"]
     assert results[0].to_check == ()
     assert results[1].to_check == ("The deadline has passed.",)
+
+
+def test_case2_hawaii_island_food_bank() -> None:
+    profile = {
+        "org_type": "501(c)(3)",
+        "island": "hawaii",
+        "budget": 1_200_000,
+        "focus": ["food security"],
+        "needs": ["operating"],
+    }
+
+    results = rank_grants(profile, load_grants(), TODAY)
+
+    # The only food security listing is Maui County only, so it is excluded, with the reason.
+    excluded = {r.slug: r for r in results.excluded}
+    assert "Maui" in excluded["ola-maui-nui"].reason
+    # Youth-only grants share nothing with a food bank, so they score 0 and rank below
+    # the grant that pays operating costs.
+    by_slug = {r.slug: r for r in results.matches}
+    assert by_slug["strong-foundation"].score == 0
+    assert _slugs(results.matches)[0] == "dhhl-rfp-27-005"
+
+
+def test_case4_kauai_watershed_gets_environment_grants_first() -> None:
+    profile = {
+        "org_type": "501(c)(3)",
+        "island": "kauai",
+        "budget": 400_000,
+        "focus": ["environment", "conservation"],
+        "needs": ["programs"],
+    }
+
+    results = rank_grants(profile, load_grants(), TODAY)
+
+    assert set(_slugs(results.matches)[:2]) == {"kosasa-cbes", "castle-general"}
+    assert "conservation" in results.matches[0].reason
+    assert "ola-maui-nui" in _slugs(results.excluded)
+
+
+def test_case5_language_immersion_gets_culture_and_education_grants_first() -> None:
+    profile = {
+        "org_type": "501(c)(3)",
+        "island": "oahu",
+        "budget": 150_000,
+        "focus": ["Hawaiian language", "Hawaiian culture", "youth education"],
+        "needs": ["programs"],
+    }
+
+    results = rank_grants(profile, load_grants(), TODAY)
+
+    top = _slugs(results.matches)[:3]
+    assert "dhhl-rfp-27-002" in top  # Hawaiian culture
+    assert {"castle-general", "strong-foundation"} & set(top)  # youth education
+    # No listing names Hawaiian language yet, so the reasons stop at culture and education.
+    assert not any("Hawaiian language" in r.reason for r in results.matches)
