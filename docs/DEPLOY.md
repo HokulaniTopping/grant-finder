@@ -160,7 +160,7 @@ secrets, so they are repository variables, not GitHub secrets.
 
 ## Part 3: First deploy
 
-1. Start it from your Mac: `gh workflow run CI --ref master`. You can also use GitHub →
+1. Start it from your Mac: `gh workflow run CI --ref main`. You can also use GitHub →
    **Actions** → **CI** → **Run workflow**. Watch it with `gh run watch`.
 2. When the deploy job finishes, make the app public, once, in Cloud Shell:
    ```bash
