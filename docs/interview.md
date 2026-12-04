@@ -35,8 +35,9 @@ anything they ask you to leave out.
 
 **Try the app (5–10 min, if they're willing)**
 
-10. Paste their description from question 8 into the app (`uv run fastapi dev app/main.py`).
-    Without explaining, watch them check the fields and read the matches.
+10. Open the live app on their device or yours:
+    <https://grant-finder-432082080981.us-west1.run.app>. Paste their description from
+    question 8. Without explaining, watch them check the fields and read the matches.
     - Were the extracted fields right? What did they correct?
     - Did they read the eligibility sentence and source link? Did they trust the reason?
     - Would the "listing checked" date make them go to the source first?
