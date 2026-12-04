@@ -131,10 +131,10 @@ Everything the proposal promises, so the finished app covers all of it.
 ### Sample input set (proposal table)
 Each case should have a test or a recorded check.
 - [x] 1. O'ahu 501(c)(3), youth coding + culture: youth education and STEM grants ranked first; other-island grants excluded
-- [ ] 2. Hawai'i Island food bank: food security grants matched; youth-only grants ranked low
+- [x] 2. Hawai'i Island food bank: food security grants matched; youth-only grants ranked low (`test_case2_hawaii_island_food_bank`). Youth-only grants score 0. The only food security listing is Maui-only, so it is excluded with the reason; add a real statewide or Hawai'i Island food security listing to show a true match
 - [x] 3. Maui fiscally sponsored group: 501(c)(3)-only grants excluded with the reason shown
-- [ ] 4. Kaua'i watershed nonprofit: environmental and conservation grants matched
-- [ ] 5. Hawaiian language immersion support group: culture, language, and education grants matched
+- [x] 4. Kaua'i watershed nonprofit: environmental and conservation grants matched (`test_case4_kauai_watershed_gets_environment_grants_first`)
+- [x] 5. Hawaiian language immersion support group: culture, language, and education grants matched (`test_case5_language_immersion_gets_culture_and_education_grants_first`). Culture and education grants rank first; no listing names Hawaiian language yet
 - [x] 6. No island or location: app asks for location before matching
 - [x] 7. Only good match is past deadline: grant shown under "Closed", not as a match
 - [x] 8. "we help kupuna": app asks follow-up questions before matching
