@@ -145,7 +145,7 @@ Each case should have a test or a recorded check.
 - [x] AC3: With no island or location, the app asks for location before matching
 
 ### End-to-end workflow
-- [ ] A user can go from profile form → confirm fields → review matches → save to tracker → update status, all in the running app (each step works in the browser and in API tests; try one real save yourself to tick this)
+- [x] A user can go from profile form → confirm fields → review matches → save to tracker → update status, all in the running app (each step works in the browser and in API tests; try one real save yourself to tick this)
 
 ## Final project requirements (Module 12)
 
@@ -205,7 +205,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [x] Merges to the default branch redeploy the app (`deploy` job in `ci.yml`; first merge deploy: PR #20)
 - [x] Dedicated PostgreSQL login role for the app, granted only the operations it needs on each table (`grant_finder_app` migration + `tests/test_app_role.py`)
 - [x] Cloud Run connects as that role; credentials and other secrets come from Secret Manager
-- [ ] Spending limit on the model key
+- [x] Spending limit on the model key
 - [x] Maximum number of instances set on the Cloud Run service (`--max-instances 2`)
 
 ### Repository (5 pts)
@@ -216,7 +216,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [x] Repository is public, or both instructors and both TAs are collaborators (public)
 
 ### Presentation (30 pts)
-- [ ] Sign up for a presentation slot
+- [x] Sign up for a presentation slot
 - [ ] Cloud Run URL on the sign-up sheet by the deadline
 - [ ] Record a three-minute demo video before the presentation date
 - [ ] Slides as a PDF (`docs/presentation.pdf`)
