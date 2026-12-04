@@ -3,7 +3,7 @@
 Grant Finder helps staff at small Hawaiʻi nonprofits find grants they can apply for,
 see why each one fits, and track their applications in one place.
 
-- **Live app:** _Cloud Run URL goes here after deployment_
+- **Live app:** <https://grant-finder-432082080981.us-west1.run.app>
 - **Demo video:** _link goes here after recording_
 - **Proposal and requirements:** [docs/proposal.md](docs/proposal.md)
 - **Evaluations:** [docs/EVALUATIONS.md](docs/EVALUATIONS.md)

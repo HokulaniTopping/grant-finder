@@ -160,13 +160,13 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [x] Linked records in PostgreSQL on Neon
 - [x] pgvector stores grant embeddings in the same database
 - [x] Pydantic Evals runs the eval cases
-- [x] Logfire traces agent calls (local runs confirmed in Live; Cloud Run still needs LOGFIRE_TOKEN in Secret Manager)
+- [x] Logfire traces agent calls (local runs confirmed in Live; Cloud Run reads LOGFIRE_TOKEN from Secret Manager)
 - [x] uv manages dependencies; `uv.lock` committed
 - [x] Ruff, mypy, and pytest run in GitHub Actions (`.github/workflows/ci.yml`)
 - [x] Dockerfile (and .dockerignore)
 - [x] Docker container connects to Neon with secrets passed in at run time (`docker run --env-file .env`), none baked into the image
-- [ ] Deployed to Google Cloud Run (steps in `docs/DEPLOY.md`)
-- [ ] Credentials stored in Google Secret Manager
+- [x] Deployed to Google Cloud Run, `us-west1` (steps in `docs/DEPLOY.md`): https://grant-finder-432082080981.us-west1.run.app
+- [x] Credentials stored in Google Secret Manager (four `grant-finder-*` secrets)
 
 ### Core workflow (15 pts)
 - [x] Browser interface backed by FastAPI for the proposal's user and task
@@ -200,17 +200,18 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [ ] Decide whether to rename `master` to `main` (the requirements say `main`)
 
 ### Deployment and spending controls (5 pts)
-- [ ] Public Cloud Run URL, checked from another machine
-- [ ] Merges to the default branch redeploy the app (`deploy` job in `ci.yml`; turns on once the GCP_* variables are set)
-- [ ] Dedicated PostgreSQL login role for the app, granted only the operations it needs on each table (`grant_finder_app` migration + `tests/test_app_role.py`; you set its password in Neon)
-- [ ] Cloud Run connects as that role; credentials and other secrets come from Secret Manager
+- [x] Budget alert on the Google Cloud project
+- [x] Public Cloud Run URL, checked from another machine (phone on cellular)
+- [x] Merges to the default branch redeploy the app (`deploy` job in `ci.yml`; first merge deploy: PR #20)
+- [x] Dedicated PostgreSQL login role for the app, granted only the operations it needs on each table (`grant_finder_app` migration + `tests/test_app_role.py`)
+- [x] Cloud Run connects as that role; credentials and other secrets come from Secret Manager
 - [ ] Spending limit on the model key
-- [ ] Maximum number of instances set on the Cloud Run service
+- [x] Maximum number of instances set on the Cloud Run service (`--max-instances 2`)
 
 ### Repository (5 pts)
 - [x] Build through pull requests
 - [x] Update `AGENTS.md` and `docs/proposal.md` to describe the app as built
-- [ ] README links to the live app and the recorded demo (README has placeholders for both)
+- [ ] README links to the live app and the recorded demo (live app linked; demo video still a placeholder)
 - [x] README diagram: browser → FastAPI on Cloud Run → agent → Neon (Postgres + pgvector) → model API and Logfire
 - [x] Repository is public, or both instructors and both TAs are collaborators (public)
 
