@@ -126,6 +126,10 @@ for role in roles/run.sourceDeveloper roles/serviceusage.serviceUsageConsumer; d
 done
 gcloud iam service-accounts add-iam-policy-binding "$RUN_SA" \
   --member="serviceAccount:$DEPLOY_SA" --role=roles/iam.serviceAccountUser
+# Cloud Build runs as the default compute account, so the deployer must be able to act as it too.
+gcloud iam service-accounts add-iam-policy-binding \
+  "$PROJECT_NUMBER-compute@developer.gserviceaccount.com" \
+  --member="serviceAccount:$DEPLOY_SA" --role=roles/iam.serviceAccountUser
 
 gcloud iam workload-identity-pools create github --location=global \
   --display-name="GitHub Actions"

@@ -6,17 +6,15 @@ COPY --from=ghcr.io/astral-sh/uv:0.12.7 /uv /uvx /bin/
 
 WORKDIR /app
 
-# Compile bytecode once at build time; copy files out of uv's cache so it can stay
-# a build-only cache mount; run from the project's virtual environment.
+# Compile bytecode once at build time; run from the project's virtual environment.
 ENV UV_COMPILE_BYTECODE=1 \
-    UV_LINK_MODE=copy \
     PATH="/app/.venv/bin:$PATH"
 
 # Install dependencies first, from the lockfile only. This layer is reused
 # until pyproject.toml or uv.lock changes, so code edits rebuild quickly.
+# No RUN --mount cache: Cloud Build's docker builder does not use BuildKit.
 COPY pyproject.toml uv.lock ./
-RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --locked --no-dev --no-install-project
+RUN uv sync --locked --no-dev --no-install-project --no-cache
 
 # Then the app code.
 COPY app ./app
