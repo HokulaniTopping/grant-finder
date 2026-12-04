@@ -9,8 +9,8 @@ Use this skill once the code for one change is written and before you open the p
 
 ## Workflow
 
-1. **Branch.** Confirm the current branch is not `master` and is named `feature/<short-name>` or `skill/<short-name>`. If you are on `master`, stop and create the right branch first. Never commit straight to `master`.
-2. **Scope.** Run `git diff master...HEAD --stat` and `git status`. The change should do one thing. Flag any unrelated files, such as stray documents, `.env` files, `__pycache__/`, or edits outside the change's purpose, and remove them before continuing.
+1. **Branch.** Confirm the current branch is not `main` and is named `feature/<short-name>` or `skill/<short-name>`. If you are on `main`, stop and create the right branch first. Never commit straight to `main`.
+2. **Scope.** Run `git diff main...HEAD --stat` and `git status`. The change should do one thing. Flag any unrelated files, such as stray documents, `.env` files, `__pycache__/`, or edits outside the change's purpose, and remove them before continuing.
 3. **Layout.** Confirm the code sits where `AGENTS.md` says it should: business rules in `app/rules.py`, routes only in `app/main.py`, AI logic in `app/agent.py`.
 4. **Checks.** Run each one and record the result:
    - `uv run pytest`

@@ -197,7 +197,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [x] In `docs/proposal.md`, link each acceptance criterion to the test that checks it
 - [x] Test the failure case: an invalid tracker edit shows an error and the saved record keeps its original values (`test_invalid_status_edit_shows_error_and_keeps_saved_value`)
 - [x] pytest, Ruff, and mypy pass in the latest GitHub Actions run on the default branch
-- [ ] Decide whether to rename `master` to `main` (the requirements say `main`)
+- [x] Rename `master` to `main` (the requirements say `main`)
 
 ### Deployment and spending controls (5 pts)
 - [x] Budget alert on the Google Cloud project
