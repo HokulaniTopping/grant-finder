@@ -14,7 +14,7 @@ Grant-seeking is usually only part of that person's job, not their whole job. To
 - Eligibility rules are written in long, vague prose, so deciding whether an organization qualifies means reading every listing in full.
 - Deadlines and application status are tracked in personal spreadsheets or email, so opportunities are missed.
 
-To confirm this workflow, I will interview one nonprofit staff member about how they search for grants now.
+An interview with a grant coordinator at a small Hawaiʻi nonprofit confirmed this workflow (notes in [`interview.md`](interview.md)). They start with Google, read who each grant is for before anything else, and track deadlines and status in a spreadsheet and calendar that is hard to keep current. They once prepared an application before finding out the grant was only open in certain states.
 
 ## Example input
 
@@ -157,6 +157,6 @@ Why: eligibility has to be explainable and the same every time, and the rules ca
 
 ## Open questions
 
-- Confirm which grant sources matter most to nonprofit staff in Hawaii.
-- Interview one nonprofit staff member to verify the real grant-search workflow.
+- ~~Confirm which grant sources matter most to nonprofit staff in Hawaii.~~ Answered by the interview: other nonprofits sharing opportunities by word of mouth matter most, then Grants.gov and local foundation websites. Newsletters help, but most of what they send isn't relevant or eligible.
+- ~~Interview one nonprofit staff member to verify the real grant-search workflow.~~ Done; see [`interview.md`](interview.md). It raised two open decisions: whether budget should stay required before matching (no rule uses it, and the interviewee wouldn't give it up front), and whether to offer a "Statewide" island choice.
 - ~~Decide whether matching should be rule-based, AI-assisted, or a mix of both.~~ Decided: a mix, with rules deciding (see "How matching works").

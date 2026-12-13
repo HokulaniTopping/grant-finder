@@ -94,8 +94,8 @@ Done when `db/migrations/`, `db/seed.py`, `db/queries.py`, `tests/test_queries.p
 Everything the proposal promises, so the finished app covers all of it.
 
 ### Research and open questions
-- [ ] Interview one Hawaii nonprofit staff member about how they search for grants now
-- [ ] Confirm which grant sources matter most to them
+- [x] Interview one Hawaii nonprofit staff member about how they search for grants now (`docs/interview.md`)
+- [x] Confirm which grant sources matter most to them (word of mouth, Grants.gov, foundation sites)
 - [x] Decide whether matching is rule-based, AI-assisted, or a mix, and record the decision in the proposal
 - [x] Add a **Saved records** answer to the proposal (also needed for the database work)
 
@@ -191,7 +191,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [x] Baseline run, then change one factor (model, temperature, or tools) and rerun the same cases
 - [x] `docs/EVALUATIONS.md`: baseline settings, the changed factor, results for both runs, what you learned
 - [x] Images in the write-up (chart comparing runs, or screenshots of interesting cases)
-- [ ] Explain how the synthetic profiles were checked against real user inputs (the staff interview helps here)
+- [x] Explain how the synthetic profiles were checked against real user inputs (`docs/EVALUATIONS.md`, case `r1-real-interview`, dataset v2)
 
 ### Tests and CI (5 pts)
 - [x] In `docs/proposal.md`, link each acceptance criterion to the test that checks it

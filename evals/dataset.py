@@ -24,7 +24,7 @@ from app.agent import extract_profile
 from app.grants import load_grants
 from app.rules import REQUIRED_FIELDS, rank_grants
 
-DATASET_VERSION = "v1"
+DATASET_VERSION = "v2"  # v2 adds r1-real-interview
 
 # Deadlines are judged on this date in every run, so "closed" never drifts.
 EVAL_DATE = date(2026, 11, 20)
@@ -325,5 +325,18 @@ CASES = [
         island="oahu", org_type="501(c)(3)", budget=1_100_000,
         focus_includes=["food security"],
         matched=["kaiser-hawaii-community"], not_matched=["ola-maui-nui"],
+    ),
+    # A real description from the staff interview (docs/interview.md), with identifying
+    # details changed. "Hawaiʻi" is the state, not the island, and no budget is given.
+    _case(
+        "r1-real-interview",
+        "I work for a nonprofit organization in Hawaiʻi that focuses on supporting local "
+        "communities through educational programs and technology projects that support "
+        "Hawaii.  A lot of our work is centered around building technology owned by and for "
+        "Hawaiʻi communities.\nWe are looking for funding opportunities that support "
+        "nonprofit organizations working in Hawaiʻi, particularly grants related to "
+        "technology, community ownership, education, and community development.",
+        org_type="nonprofit", asks=["island", "budget"],
+        focus_includes=["community development"],
     ),
 ]
