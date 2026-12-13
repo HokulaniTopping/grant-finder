@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grant Finder</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1f2933; }
+  .slide { width: 13.333in; height: 7.5in; padding: 0.7in 0.9in; page-break-after: always;
+           position: relative; overflow: hidden; background: #fff; }
+  .slide:last-child { page-break-after: auto; }
+  h1 { font-size: 54px; margin: 0 0 18px; color: #0b4f6c; }
+  h2 { font-size: 38px; margin: 0 0 28px; color: #0b4f6c; }
+  p, li { font-size: 25px; line-height: 1.45; }
+  ul { margin: 0; padding-left: 1.1em; }
+  li { margin-bottom: 10px; }
+  .muted { color: #52606d; }
+  .small { font-size: 19px; }
+  .time { position: absolute; top: 0.35in; right: 0.6in; font-size: 16px; color: #9aa5b1; }
+  .foot { position: absolute; bottom: 0.35in; left: 0.9in; font-size: 15px; color: #9aa5b1; }
+  .title { background: #0b4f6c; color: #fff; display: flex; flex-direction: column; justify-content: center; }
+  .title h1 { color: #fff; font-size: 72px; }
+  .title p { font-size: 28px; color: #d9eef5; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .box { border: 2px solid #bcccdc; border-radius: 12px; padding: 18px 22px; }
+  .flow { display: flex; align-items: center; gap: 14px; margin: 10px 0 26px; flex-wrap: nowrap; }
+  .node { border: 2px solid #0b4f6c; border-radius: 10px; padding: 12px 14px; font-size: 19px;
+          text-align: center; background: #f0f7fa; min-width: 150px; }
+  .node b { display: block; font-size: 20px; }
+  .arrow { font-size: 26px; color: #0b4f6c; }
+  ol.trace li { font-size: 21px; margin-bottom: 6px; }
+  table { border-collapse: collapse; font-size: 21px; width: 100%; }
+  th, td { border-bottom: 1px solid #d9e2ec; padding: 8px 10px; text-align: left; }
+  th { color: #0b4f6c; }
+  code { font-family: Menlo, monospace; font-size: 0.85em; background: #f0f4f8; padding: 1px 5px; border-radius: 4px; }
+  .big { font-size: 30px; font-weight: 600; color: #0b4f6c; }
+  img.chart { width: 100%; border: 1px solid #d9e2ec; border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<section class="slide title">
+  <h1>Grant Finder</h1>
+  <p>Find Hawaiʻi grants you can actually apply for, see why each one fits, and track your applications.</p>
+  <p class="small">grant-finder-432082080981.us-west1.run.app</p>
+  <p class="small">Hokulani Topping · ICS 603 Final Project · December 2026</p>
+</section>
+
+<section class="slide">
+  <span class="time">≈ 30 s</span>
+  <h2>The user and the task</h2>
+  <div class="cols">
+    <div>
+      <p class="big">Who</p>
+      <p>A program or development staff member at a small Hawaiʻi nonprofit (under ~10 staff), where grant-seeking is only part of the job.</p>
+    </div>
+    <div>
+      <p class="big">Why it's hard today</p>
+      <ul>
+        <li>Listings are spread across foundation sites, county pages, and PDFs</li>
+        <li>Eligibility is buried in long prose</li>
+        <li>Deadlines live in personal spreadsheets and email</li>
+      </ul>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:28px">Task: describe your organization → see grants you qualify for, with the reason and the source → save and track them.</p>
+</section>
+
+<section class="slide">
+  <span class="time">≈ 1 min</span>
+  <h2>How it works: one "Find grants" click</h2>
+  <div class="flow">
+    <div class="node"><b>Browser</b>index.html</div><span class="arrow">→</span>
+    <div class="node"><b>FastAPI</b>on Cloud Run</div><span class="arrow">→</span>
+    <div class="node"><b>Agent</b>Pydantic AI</div><span class="arrow">→</span>
+    <div class="node"><b>Neon</b>Postgres + pgvector</div><span class="arrow">→</span>
+    <div class="node"><b>Rules</b>rules.py</div>
+  </div>
+  <ol class="trace">
+    <li>The browser sends the confirmed fields and description to <code>POST /api/matches</code></li>
+    <li>The description is embedded through the LLM gateway</li>
+    <li>pgvector returns the 10 grants nearest in meaning</li>
+    <li>Plain-Python rules drop other-island and wrong-org-type grants, move past deadlines to "Closed", and rank the rest</li>
+    <li>Each grant comes back with its reason, the funder's eligibility sentence, and a source link; Logfire traces the request</li>
+  </ol>
+  <p class="foot">Secrets come from Secret Manager; the app connects to Neon as a least-privilege role, <code>grant_finder_app</code>.</p>
+</section>
+
+<section class="slide">
+  <span class="time">≈ 1 min</span>
+  <h2>What the agent does, and what it doesn't</h2>
+  <div class="cols">
+    <div class="box">
+      <p class="big">The agent</p>
+      <ul>
+        <li>Reads a plain-language description</li>
+        <li>Returns structured fields: org type, island, budget, focus areas, needs</li>
+        <li>Quotes the words each field came from; a field whose quote isn't in the text is dropped</li>
+        <li>No tools; never writes to the database</li>
+      </ul>
+    </div>
+    <div class="box">
+      <p class="big">The rules decide</p>
+      <ul>
+        <li>Eligibility, deadlines, and ranking are tested Python</li>
+        <li>Missing island or org type → a follow-up question, never a guess</li>
+        <li>Data: reads 8 real grant listings; writes organizations and their saved grants</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="time">≈ 3 min</span>
+  <h2>Live demo</h2>
+  <p class="muted">An O'ahu youth nonprofit, typed in their own words:</p>
+  <p style="font-style:italic; border-left:5px solid #0b4f6c; padding-left:18px">"We're a 501(c)(3) on O'ahu with 4 staff. We run after-school coding and Hawaiian culture programs for about 60 middle schoolers in Waianae. Annual budget is around $350k. We want money for laptops and a summer program next year."</p>
+  <ul class="small">
+    <li>Check the fields and the quote behind each one</li>
+    <li>Matches: Castle Foundation and Strong Foundation first, each with its eligibility sentence and source</li>
+    <li>Excluded with a reason: Kauaʻi-only and Maui County–only grants · Closed: both DHHL grants</li>
+    <li>Save Castle → mark "drafting" → reopen the private link</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <span class="time">≈ 45 s</span>
+  <h2>A challenge, and how the coding agent helped</h2>
+  <p class="muted small">✏️ Draft: replace with your own account.</p>
+  <p>Deploying to Cloud Run for the first time failed four different ways:</p>
+  <ul>
+    <li>A missing IAM permission for Cloud Build</li>
+    <li>The Dockerfile used a BuildKit-only feature that Cloud Build doesn't support</li>
+    <li>The database secret held a pasted resource name instead of a connection string, so every database call returned 500</li>
+    <li>A duplicate service and trigger left over from a console setup</li>
+  </ul>
+  <p><b>Helped:</b> it read the logs and narrowed each failure to one fix. <b>Got in the way:</b> I had to run every Cloud Shell step myself and keep secrets out of the chat.</p>
+</section>
+
+<section class="slide">
+  <span class="time">≈ 45 s</span>
+  <h2>One saved eval result: fix the prompt, not the model</h2>
+  <div class="cols" style="grid-template-columns: 1.15fr 1fr; gap: 36px">
+    <div><img class="chart" src="../images/eval-comparison.png" alt="Pass rate per check for each run"></div>
+    <div>
+      <p class="small">16 cases × 3 runs. A public school on Lānaʻi (h5): the baseline model left org type empty, so the user never saw the Castle grant.</p>
+      <table>
+        <tr><th></th><th>Org type exact</th><th>Eligibility</th></tr>
+        <tr><td>Baseline</td><td>45/48</td><td>36/39</td></tr>
+        <tr><td>+ one-line prompt fix</td><td><b>48/48</b></td><td><b>39/39</b></td></tr>
+        <tr><td>Gemini Flash</td><td>48/48</td><td>39/39</td></tr>
+      </table>
+      <p class="small">The LLM judge agreed with my own labels on 14 of 16 cases.</p>
+    </div>
+  </div>
+  <p class="foot">evals/results/baseline-orgtype-prompt.json · docs/EVALUATIONS.md</p>
+</section>
+
+<section class="slide">
+  <span class="time">≈ 30 s</span>
+  <h2>Next improvement</h2>
+  <p class="muted small">✏️ Draft: pick one.</p>
+  <ul>
+    <li><b>More real listings.</b> No food security grant is open to Hawaiʻi Island yet, and none names Hawaiian language, so two sample organizations get weak matches.</li>
+    <li><b>Deadline reminders</b> from the tracker, so saved grants aren't missed.</li>
+  </ul>
+</section>
+
+<section class="slide title">
+  <h1>Mahalo</h1>
+  <p>Try it: grant-finder-432082080981.us-west1.run.app</p>
+  <p class="small">Code: github.com/HokulaniTopping/grant-finder</p>
+</section>
+
+</body>
+</html>
