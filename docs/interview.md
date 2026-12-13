@@ -76,6 +76,6 @@ Changed from their words: one sentence about the organization's mission, and one
 - **Proposal:** both open questions are answered (sources and the real workflow); see `docs/proposal.md`.
 - **Evals:** the description above is case `r1-real-interview` (dataset `v2`). How it differs from the synthetic profiles is in `docs/EVALUATIONS.md`.
 - **App, for a decision (not changed yet):**
-  - **Budget is required before matching, but no rule uses it.** This interviewee wouldn't give a budget up front, so they would be stuck at the follow-up question. Making budget optional would remove that barrier; it changes proposal case 8, which expects the app to ask for it.
+  - ~~**Budget is required before matching, but no rule uses it.**~~ Done: budget is optional now. This interviewee wouldn't give a budget up front, so they would have been stuck at the follow-up question.
   - **There's no "Statewide" choice for the island.** Their description names only "Hawaiʻi", the state, and the island list offers single islands only. An organization that works on several islands has no honest answer to "Which island?"; a "Statewide" option would give it one.
   - **Requested:** filters (location, amount, deadline, requirements) and a reason that names the matching words from their description.

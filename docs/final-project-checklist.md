@@ -110,7 +110,7 @@ Everything the proposal promises, so the finished app covers all of it.
 - [x] `app/agent.py` extracts org type, island, focus areas, population, budget, and needs
 - [x] User can review and confirm the extracted fields before matching
 - [x] If location is missing, ask for it instead of guessing
-- [x] If the profile is too short (e.g. "we help kupuna"), ask follow-up questions for org type, island, and budget
+- [x] If the profile is too short (e.g. "we help kupuna"), ask follow-up questions for org type and island (budget is optional since the staff interview)
 
 ### Core feature 2: Rank and explain matches
 - [x] Island/location eligibility rule: exclude grants restricted to other islands

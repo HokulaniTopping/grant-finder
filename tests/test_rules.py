@@ -130,8 +130,13 @@ def test_very_short_profile_gets_all_follow_up_questions() -> None:
     assert follow_up_questions(profile) == [
         "What type of organization are you, such as a 501(c)(3) or fiscally sponsored?",
         "Which island is your organization on?",
-        "What is your organization's annual budget, roughly?",
     ]
+
+
+def test_missing_budget_is_not_asked() -> None:
+    # No rule uses budget, and users may not want to share it before searching.
+    profile = {"org_type": "nonprofit", "island": "oahu"}
+    assert follow_up_questions(profile) == []
 
 
 def test_profile_missing_only_location_asks_only_for_island() -> None:
