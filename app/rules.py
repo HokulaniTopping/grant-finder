@@ -160,11 +160,11 @@ def org_type_eligibility(profile: dict[str, object], grant: dict[str, object]) -
     )
 
 
-# Fields the app must have before matching, in the order it asks for them.
+# Fields the app must have before matching, in the order it asks for them. Budget is
+# not one: no eligibility rule uses it, and users may not want to share it up front.
 REQUIRED_FIELDS = (
     ("org_type", "What type of organization are you, such as a 501(c)(3) or fiscally sponsored?"),
     ("island", "Which island is your organization on?"),
-    ("budget", "What is your organization's annual budget, roughly?"),
 )
 
 

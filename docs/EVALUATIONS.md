@@ -40,7 +40,7 @@ every run, so "closed" doesn't drift.
 | p1–p8 | the eight sample inputs in `docs/proposal.md`: O'ahu youth coding, Hilo food bank, Lahaina fiscally sponsored group, Kauaʻi watershed, immersion school support, no location, only match closed, "we help kupuna" |
 | h1 | "Big Island" must become `hawaii` |
 | h2 | Molokaʻi health group: eligible for the Maui County grant |
-| h3 | no budget stated: must ask, not guess |
+| h3 | no budget stated: must not guess (v1–v2: must ask; budget is optional from v3) |
 | h4 | "$2.5 million" must become 2500000 |
 | h5 | a public school, which is not a nonprofit type |
 | h6 | mentions a Maui partner but works on Kauaʻi: the island must stay Kauaʻi |
@@ -253,15 +253,19 @@ eval date:
   "technology", the organization's main topic, is never captured, because the app has no
   technology focus area. That's the same vocabulary limit as the soccer league (p6): the
   closest area is STEM, which the model sometimes picks and sometimes doesn't.
-- **This user would be stuck at the budget question.** Budget is required before matching,
-  but no eligibility rule uses it, and this interviewee wouldn't give it up front.
+- **This user would have been stuck at the budget question.** Budget was required before
+  matching, but no eligibility rule used it, and this interviewee wouldn't give it up front.
+  It is optional now (below).
 
 ### What changes because of this
 
 - **Kept:** the r1 case, so every later change is tested against one real description.
-- **Next, as decisions (not made yet):** make budget optional, since no rule needs it; add a
-  "Statewide" island choice for organizations that work on several islands; and decide
-  whether to add focus areas for technology (with the judge's rubric listing the allowed
-  areas, as noted above).
+- **Made budget optional (dataset `v3`).** No rule needs it, and this user wouldn't give it,
+  so the app no longer asks for it before matching. Cases p8, h3, and r1 now expect no budget
+  question; a missing budget still stays empty, never guessed. The v1 and v2 results above
+  were recorded under the old rule.
+- **Still decisions (not made yet):** a "Statewide" island choice for organizations that work
+  on several islands, and focus areas for technology (with the judge's rubric listing the
+  allowed areas, as noted above).
 - **Still synthetic:** one interview is one organization. The other 16 cases stay, but they
   are cleaner than real input, so the v1 pass rates are likely higher than real use.

@@ -94,7 +94,7 @@ def test_short_profile_gets_follow_up_questions() -> None:
 
     result = _extract("we help kupuna", output)
 
-    assert len(result.follow_up_questions) == 3
+    assert len(result.follow_up_questions) == 2  # org type and island; budget is optional
 
 
 def test_profile_endpoint_returns_fields_and_questions() -> None:

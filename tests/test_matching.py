@@ -176,3 +176,12 @@ def test_case5_language_immersion_gets_culture_and_education_grants_first() -> N
     assert {"castle-general", "strong-foundation"} & set(top)  # youth education
     # No listing names Hawaiian language yet, so the reasons stop at culture and education.
     assert not any("Hawaiian language" in r.reason for r in results.matches)
+
+
+def test_profile_without_budget_still_gets_matches() -> None:
+    profile = OAHU_YOUTH | {"budget": None}
+
+    results = rank_grants(profile, load_grants(), TODAY)
+
+    assert results.follow_up_questions == []
+    assert _slugs(results.matches) == _slugs(rank_grants(OAHU_YOUTH, load_grants(), TODAY).matches)

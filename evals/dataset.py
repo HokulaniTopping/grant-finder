@@ -24,7 +24,7 @@ from app.agent import extract_profile
 from app.grants import load_grants
 from app.rules import REQUIRED_FIELDS, rank_grants
 
-DATASET_VERSION = "v2"  # v2 adds r1-real-interview
+DATASET_VERSION = "v3"  # v2 added r1-real-interview; v3 makes budget optional
 
 # Deadlines are judged on this date in every run, so "closed" never drifts.
 EVAL_DATE = date(2026, 11, 20)
@@ -41,7 +41,7 @@ class Expected(BaseModel):
     org_type: str | None = None
     budget: int | None = None
     focus_includes: list[str] = []
-    asks: list[str] = []  # required fields the app must ask about: org_type, island, budget
+    asks: list[str] = []  # required fields the app must ask about: org_type, island
     matched: list[str] = []  # grant slugs that must be shown as matches
     not_matched: list[str] = []  # grant slugs that must be excluded or closed, never matched
 
@@ -262,7 +262,7 @@ CASES = [
         focus_includes=["Hawaiian culture"],
         not_matched=["kauai-cultural-fy2027", "castle-general", "kosasa-cbes"],
     ),
-    _case("p8-kupuna-short", "we help kupuna", asks=["org_type", "island", "budget"]),
+    _case("p8-kupuna-short", "we help kupuna", asks=["org_type", "island"]),
     # Harder cases: other spellings, distractors, and other organization types.
     _case(
         "h1-big-island-alias",
@@ -284,7 +284,7 @@ CASES = [
     _case(
         "h3-no-budget",
         "We're a 501(c)(3) on Oʻahu organizing reef cleanups with high school students.",
-        island="oahu", org_type="501(c)(3)", asks=["budget"],
+        island="oahu", org_type="501(c)(3)",  # budget stays empty, and is not asked
         focus_includes=["environment"],
     ),
     _case(
@@ -336,7 +336,7 @@ CASES = [
         "Hawaiʻi communities.\nWe are looking for funding opportunities that support "
         "nonprofit organizations working in Hawaiʻi, particularly grants related to "
         "technology, community ownership, education, and community development.",
-        org_type="nonprofit", asks=["island", "budget"],
+        org_type="nonprofit", asks=["island"],
         focus_includes=["community development"],
     ),
 ]

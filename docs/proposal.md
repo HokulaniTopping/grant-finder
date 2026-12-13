@@ -44,7 +44,7 @@ The org profiles below are synthetic. The grant listings they are matched agains
 | 5 | Hawaiian language immersion school support group | Culture, language, and education grants matched |
 | 6 | Profile with no island or location given | App asks for the location before matching (no guess) |
 | 7 | Profile whose only good match has a deadline that already passed | That grant not shown as a match; listed under "Closed" instead |
-| 8 | Very short profile: "we help kupuna" | App asks follow-up questions (org type, island, budget) before matching |
+| 8 | Very short profile: "we help kupuna" | App asks follow-up questions (org type, island) before matching. Budget is optional (see the staff interview) |
 
 ## Expected result and value
 
@@ -67,7 +67,7 @@ The user starts in the profile form, confirms the extracted fields, reviews matc
 
 1. User enters a plain-language description of their organization.
 2. The app extracts structured fields like org type, island, focus area, budget, and needs, and shows the words each one came from. Fields with no supporting words are dropped.
-3. The user corrects or confirms the fields. If org type, island, or budget is missing, the app asks for it before matching.
+3. The user corrects or confirms the fields. If org type or island is missing, the app asks for it before matching. Budget is optional: no rule uses it, so a missing budget stays empty.
 4. The app finds the grants nearest in meaning to the profile (pgvector), then applies the eligibility rules: island, org type, and deadline.
 5. The app ranks eligible grants and shows why each fits, with the exact eligibility sentence and a link to its source. Ineligible and closed grants are listed separately with the reason.
 6. The user saves grants to a tracker, updates their status, and comes back later through a private link.
@@ -158,5 +158,5 @@ Why: eligibility has to be explainable and the same every time, and the rules ca
 ## Open questions
 
 - ~~Confirm which grant sources matter most to nonprofit staff in Hawaii.~~ Answered by the interview: other nonprofits sharing opportunities by word of mouth matter most, then Grants.gov and local foundation websites. Newsletters help, but most of what they send isn't relevant or eligible.
-- ~~Interview one nonprofit staff member to verify the real grant-search workflow.~~ Done; see [`interview.md`](interview.md). It raised two open decisions: whether budget should stay required before matching (no rule uses it, and the interviewee wouldn't give it up front), and whether to offer a "Statewide" island choice.
+- ~~Interview one nonprofit staff member to verify the real grant-search workflow.~~ Done; see [`interview.md`](interview.md). It led to making budget optional before matching (no rule uses it, and the interviewee wouldn't give it up front), and raised one open decision: whether to offer a "Statewide" island choice.
 - ~~Decide whether matching should be rule-based, AI-assisted, or a mix of both.~~ Decided: a mix, with rules deciding (see "How matching works").
