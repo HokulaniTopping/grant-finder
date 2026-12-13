@@ -160,7 +160,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [x] Linked records in PostgreSQL on Neon
 - [x] pgvector stores grant embeddings in the same database
 - [x] Pydantic Evals runs the eval cases
-- [x] Logfire traces agent calls (local runs confirmed in Live; Cloud Run reads LOGFIRE_TOKEN from Secret Manager)
+- [x] Logfire traces agent calls (local runs confirmed in Live; Cloud Run reads LOGFIRE_TOKEN from Secret Manager; live app traces confirmed in Live on 12/13)
 - [x] uv manages dependencies; `uv.lock` committed
 - [x] Ruff, mypy, and pytest run in GitHub Actions (`.github/workflows/ci.yml`)
 - [x] Dockerfile (and .dockerignore)
@@ -217,7 +217,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 
 ### Presentation (30 pts)
 - [x] Sign up for a presentation slot
-- [ ] Cloud Run URL on the sign-up sheet by the deadline
+- [x] Cloud Run URL on the sign-up sheet by the deadline
 - [ ] Record a three-minute demo video before the presentation date
 - [ ] Slides as a PDF (`docs/presentation.pdf`)
 - [ ] 2½ min: user, task, README diagram traced for one action, what the agent does, its tools, data it reads/writes
@@ -227,7 +227,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [ ] Rehearse to stay under 8 minutes
 
 ### Individual reflection (10 pts)
-- [ ] About one page at `docs/reflection.pdf`: what happened (one clear moment, what you tried, what the agent did vs. what you did) and what you learned
+- [x] About one page at `docs/reflection.pdf`: what happened (one clear moment, what you tried, what the agent did vs. what you did) and what you learned
 
 ### Submission
 - [ ] Code, tests, and evaluation materials committed
