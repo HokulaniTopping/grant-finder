@@ -215,5 +215,53 @@ stable signal.
 
 ## How the synthetic profiles compare with real ones
 
-_After the staff interview: how real staff describe their organizations (length, what
-they leave out, words they use), and which cases were added or changed to match._
+The 16 cases above are synthetic. To check them against real input, I interviewed a grant
+coordinator at a small Hawaiʻi nonprofit (notes in [`interview.md`](interview.md)) and asked
+them to describe their organization to a grant finder in two or three sentences. Their
+answer, with identifying details changed, is now case **`r1-real-interview`**, which makes the
+dataset **`v2`** (17 cases). The v1 results above are unchanged.
+
+| | Synthetic (16 cases) | Real description |
+|---|---|---|
+| Length | 3–39 words, about 23 on average | 63 words |
+| Island | given in 14 of 16 | none: only "Hawaiʻi", meaning the state |
+| Budget | given in 14 of 16 | none, on purpose ("I wouldn't want to share sensitive financial information just to search for grants") |
+| Org type | specific in 15 of 16 (mostly "501(c)(3)") | just "nonprofit"; they'd hold back legal and tax details until a grant looks promising |
+| What money is for | stated in most ("laptops", "operating costs") | not stated |
+| Wording | short, fact-dense, written to be parsed | first person ("I work for…"), mission language, topics outside the app's vocabulary (technology, community ownership) |
+
+The synthetic profiles were cleaner than real input: they nearly always give the three
+fields the app requires. A real user gives fewer facts and more mission.
+
+### How the app does on it
+
+Baseline settings (claude-haiku-5.5, judge claude-sonnet-5), 3 runs, judged as of the same
+eval date:
+
+| Check | r1-real-interview |
+|---|---|
+| Island + org type exact | 3/3 (island left empty; `nonprofit`) |
+| Budget within 10% | 3/3 (left empty) |
+| Asks only what's missing | 3/3 (asks for island and budget) |
+| Focus found | 1.00 (community development) |
+| LLM judge: faithful fields | **0/3** |
+
+- **The rules did their job.** "Hawaiʻi" was never turned into Hawaiʻi Island, and nothing
+  was guessed. The app asked for the island and budget instead of matching.
+- **The judge failed every run, for two reasons.** In 2 of 3 runs the model added
+  `youth education`, though the description says "educational programs", not youth. And
+  "technology", the organization's main topic, is never captured, because the app has no
+  technology focus area. That's the same vocabulary limit as the soccer league (p6): the
+  closest area is STEM, which the model sometimes picks and sometimes doesn't.
+- **This user would be stuck at the budget question.** Budget is required before matching,
+  but no eligibility rule uses it, and this interviewee wouldn't give it up front.
+
+### What changes because of this
+
+- **Kept:** the r1 case, so every later change is tested against one real description.
+- **Next, as decisions (not made yet):** make budget optional, since no rule needs it; add a
+  "Statewide" island choice for organizations that work on several islands; and decide
+  whether to add focus areas for technology (with the judge's rubric listing the allowed
+  areas, as noted above).
+- **Still synthetic:** one interview is one organization. The other 16 cases stay, but they
+  are cleaner than real input, so the v1 pass rates are likely higher than real use.
