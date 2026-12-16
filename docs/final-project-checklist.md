@@ -211,7 +211,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 ### Repository (5 pts)
 - [x] Build through pull requests
 - [x] Update `AGENTS.md` and `docs/proposal.md` to describe the app as built
-- [ ] README links to the live app and the recorded demo (live app linked; demo video still a placeholder)
+- [x] README links to the live app and the recorded demo
 - [x] README diagram: browser → FastAPI on Cloud Run → agent → Neon (Postgres + pgvector) → model API and Logfire
 - [x] Repository is public, or both instructors and both TAs are collaborators (public)
 
@@ -219,7 +219,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 - [x] Sign up for a presentation slot
 - [x] Cloud Run URL on the sign-up sheet by the deadline
 - [x] Record a three-minute demo video before the presentation date
-- [ ] Slides as a PDF (`docs/presentation.pdf`)
+- [x] Slides as a PDF (`docs/presentation.pdf`)
 - [ ] 2½ min: user, task, README diagram traced for one action, what the agent does, its tools, data it reads/writes
 - [ ] 3 min: live demo with one realistic input through the public URL
 - [ ] 1½ min: one challenge and how the coding agent helped or got in the way; one saved Pydantic Evals result
@@ -231,6 +231,6 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 
 ### Submission
 - [ ] Code, tests, and evaluation materials committed
-- [ ] `docs/EVALUATIONS.md`, `docs/reflection.pdf`, `docs/presentation.pdf` in the repo
-- [ ] README links to the deployed app and the video
+- [x] `docs/EVALUATIONS.md`, `docs/reflection.pdf`, `docs/presentation.pdf` in the repo
+- [x] README links to the deployed app and the video
 - [ ] Confirm with the TAs before the deadline that they can open the files, use the app, and play the video
