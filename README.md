@@ -5,6 +5,7 @@ see why each one fits, and track their applications in one place.
 
 - **Live app:** <https://grant-finder-432082080981.us-west1.run.app>
 - **Demo video:** [three-minute walkthrough](https://drive.google.com/file/d/1AToopgl7pn_54CKkrvN4KH8AZ599Ys0v/view?usp=sharing)
+- **Presentation:** [Google Slides](https://docs.google.com/presentation/d/17K-ueH0DEOuSPKWW76Hh6YbreI2d7v0JuFn6vRfUMj4/view) ([PDF](docs/presentation.pdf))
 - **Proposal and requirements:** [docs/proposal.md](docs/proposal.md)
 - **Evaluations:** [docs/EVALUATIONS.md](docs/EVALUATIONS.md)
 - **Deployment:** [docs/DEPLOY.md](docs/DEPLOY.md)
