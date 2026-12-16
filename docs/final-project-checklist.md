@@ -218,7 +218,7 @@ Goal: a classmate opens the public Cloud Run URL, finishes the workflow in a bro
 ### Presentation (30 pts)
 - [x] Sign up for a presentation slot
 - [x] Cloud Run URL on the sign-up sheet by the deadline
-- [ ] Record a three-minute demo video before the presentation date
+- [x] Record a three-minute demo video before the presentation date
 - [ ] Slides as a PDF (`docs/presentation.pdf`)
 - [ ] 2½ min: user, task, README diagram traced for one action, what the agent does, its tools, data it reads/writes
 - [ ] 3 min: live demo with one realistic input through the public URL
